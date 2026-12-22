@@ -6,8 +6,8 @@ new vm.Script(script);
 const start = script.indexOf('function drawSpec(');
 const end = script.indexOf(";el('analyze').onclick=", start);
 if (start < 0 || end < 0) throw new Error('drawSpec not found');
-const canvas = html.match(/id="spec" width="(\\d+)" height="(\\d+)"/);
-const width = Number(canvas[1]), height = Number(canvas[2]);
+const width = Number(html.split('id="spec" width="')[1].split('"')[0]);
+const height = Number(html.split('id="spec" width="')[1].split('height="')[1].split('"')[0]);
 let pixels;
 const context = {
   createImageData: () => ({ data: new Uint8ClampedArray(width * height * 4) }),
