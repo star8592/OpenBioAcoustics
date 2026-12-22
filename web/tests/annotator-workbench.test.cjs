@@ -9,7 +9,7 @@ assert(html.includes('URL.createObjectURL(file)'),'audio must be loaded locally'
 assert(!/fetch\s*\(|XMLHttpRequest|sendBeacon/.test(script),'annotator must not upload recordings');
 assert(html.includes('annotator_pseudonym')&&html.includes('recording_id')&&html.includes('subject_pseudonym'),'export must include research identifiers');
 assert(html.includes('state.events.push'),'annotator must allow independent overlapping events');
-assert(html.includes('end_time_s>state.duration'),'events must not extend past recording duration');
+assert(html.includes('state.end>state.duration'),'events must not extend past recording duration');
 console.log('ANNOTATOR_HTML_SCRIPT_SYNTAX_PASS');
 console.log('ANNOTATOR_DOM_REFERENCES_PASS',ids.length);
 console.log('ANNOTATOR_LOCAL_ONLY_PASS');
