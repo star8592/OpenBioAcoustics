@@ -1,0 +1,16 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const html=fs.readFileSync('web/annotator.html','utf8');
+const script=html.split('<script>',2)[1]?.split('</script>',1)[0];
+assert(script,'annotator script exists');new vm.Script(script);
+const ids=[...script.matchAll(/\$\('([^']+)'\)/g)].map(m=>m[1]);
+for(const id of ids)assert(html.includes('id="'+id+'"'),'missing DOM element '+id);
+for(const label of ['inspiration','expiration','pause','cough','speech','wheeze_candidate','other_artifact','uncertain'])assert(html.includes(label),'missing event label '+label);
+assert(html.includes('URL.createObjectURL(file)'),'audio must be loaded locally');
+assert(!/fetch\s*\(|XMLHttpRequest|sendBeacon/.test(script),'annotator must not upload recordings');
+assert(html.includes('annotator_pseudonym')&&html.includes('recording_id')&&html.includes('subject_pseudonym'),'export must include research identifiers');
+assert(html.includes('state.events.push'),'annotator must allow independent overlapping events');
+assert(html.includes('end_time_s>state.duration'),'events must not extend past recording duration');
+console.log('ANNOTATOR_HTML_SCRIPT_SYNTAX_PASS');
+console.log('ANNOTATOR_DOM_REFERENCES_PASS',ids.length);
+console.log('ANNOTATOR_LOCAL_ONLY_PASS');
+console.log('ANNOTATOR_EVENT_SCHEMA_FIELDS_PASS');
