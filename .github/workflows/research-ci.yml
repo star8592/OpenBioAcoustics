@@ -8,5 +8,9 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
       - run: cargo test --all-targets
       - run: cargo run --bin analyze_pcm -- --self-test
+      - run: node --test web/tests/*.test.cjs
