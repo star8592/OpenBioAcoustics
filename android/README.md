@@ -45,3 +45,6 @@ SDK packages must be installed through Google's official SDK Manager after the S
 - Interrupted `.partial` chunks are retained for forensic/recovery handling and are never represented as authenticated complete recordings.
 - `EncryptedChunkReader` authenticates the chunk header and AES-GCM tag before returning PCM bytes. It rejects truncated files and tampering.
 - Android instrumentation test writes synthetic PCM through Android Keystore, verifies byte-for-byte round-trip, then corrupts ciphertext and requires authentication failure. This test uses synthetic samples, not patient audio.
+## Device-test data safety
+
+`connectedDebugAndroidTest` installs an instrumentation test package and may recreate/clear the target application's sandbox depending on the Android Gradle Plugin/ADB install path. Run destructive instrumentation tests only on disposable emulator snapshots or dedicated test profiles. Never run them on a user's daily-use profile after collecting real audio. Preserve/export test artifacts before any reinstall or instrumentation run. The two initial phone runs used synthetic PCM for cryptographic round-trip/tamper verification; the prior manual capture sandbox was subsequently found empty after the test/install cycle, so those earlier sample files are not available for clinical/audio-quality review.
