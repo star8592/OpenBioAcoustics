@@ -1,0 +1,442 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/star8592/OpenBioAcoustics/blob/feat/local-research-mvp/schemas/longitudinal-observation.schema.json",
+  "title": "OpenBioAcoustics longitudinal respiratory observation",
+  "description": "Pseudonymized, timestamped, self-reported or measured observation for research and personal tracking. Not a diagnostic or treatment-decision schema.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "event_id",
+    "subject_pseudonym",
+    "consent_reference",
+    "event_type",
+    "observed_at",
+    "recorded_at",
+    "timezone",
+    "source",
+    "payload"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "event_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9_-]+$"
+    },
+    "subject_pseudonym": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9_-]+$"
+    },
+    "consent_reference": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9_-]+$"
+    },
+    "event_type": {
+      "enum": [
+        "symptom_checkin",
+        "peak_flow_measurement",
+        "medication_event",
+        "environment_exposure",
+        "sleep_observation",
+        "audio_recording_reference",
+        "clinical_review",
+        "care_encounter",
+        "other"
+      ]
+    },
+    "observed_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Time the event or measurement occurred; include UTC offset."
+    },
+    "recorded_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Time this record was entered; include UTC offset."
+    },
+    "timezone": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "IANA timezone name, e.g. America/Los_Angeles."
+    },
+    "source": {
+      "enum": [
+        "participant_report",
+        "caregiver_report",
+        "home_measurement",
+        "connected_device",
+        "clinician_entered",
+        "research_staff",
+        "imported_record"
+      ]
+    },
+    "device_pseudonym": {
+      "type": "string",
+      "maxLength": 128
+    },
+    "protocol_version": {
+      "type": "string",
+      "maxLength": 64
+    },
+    "quality": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "not_assessed",
+            "acceptable",
+            "questionable",
+            "unusable"
+          ]
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 500
+        }
+      }
+    },
+    "payload": {
+      "oneOf": [
+        {
+          "title": "Symptom check-in",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "symptoms",
+            "overall_severity_0_3",
+            "night_awakenings",
+            "activity_limitation"
+          ],
+          "properties": {
+            "symptoms": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "enum": [
+                  "cough",
+                  "wheeze",
+                  "breathlessness",
+                  "chest_tightness",
+                  "none_reported",
+                  "other"
+                ]
+              }
+            },
+            "overall_severity_0_3": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 3,
+              "description": "Participant-reported severity scale: 0 none, 1 mild, 2 moderate, 3 severe; not a validated clinical score."
+            },
+            "night_awakenings": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 30
+            },
+            "activity_limitation": {
+              "enum": [
+                "none",
+                "mild",
+                "moderate",
+                "severe",
+                "not_assessed"
+              ]
+            },
+            "symptom_note": {
+              "type": "string",
+              "maxLength": 500
+            },
+            "urgent_care_sought": {
+              "type": "boolean"
+            }
+          }
+        },
+        {
+          "title": "Peak expiratory flow measurement",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "value_l_min",
+            "meter_type",
+            "measurement_context"
+          ],
+          "properties": {
+            "value_l_min": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1500
+            },
+            "meter_type": {
+              "enum": [
+                "mechanical_peak_flow_meter",
+                "digital_peak_flow_meter",
+                "spirometer",
+                "unknown"
+              ]
+            },
+            "measurement_context": {
+              "enum": [
+                "usual_routine",
+                "during_symptoms",
+                "after_clinician_plan_action",
+                "other",
+                "unknown"
+              ]
+            },
+            "attempt_number": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 20
+            },
+            "best_of_session": {
+              "type": "boolean"
+            },
+            "pre_or_post_medication": {
+              "enum": [
+                "before",
+                "after",
+                "not_applicable",
+                "unknown"
+              ]
+            },
+            "technique_supervised": {
+              "type": "boolean"
+            }
+          }
+        },
+        {
+          "title": "Medication event",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "event",
+            "self_reported"
+          ],
+          "properties": {
+            "event": {
+              "enum": [
+                "taken_as_usual",
+                "missed_or_delayed",
+                "taken_for_symptoms",
+                "clinician_changed_plan",
+                "other"
+              ]
+            },
+            "self_reported": {
+              "const": true
+            },
+            "medication_category": {
+              "enum": [
+                "controller",
+                "reliever",
+                "other",
+                "not_recorded"
+              ]
+            },
+            "medication_label": {
+              "type": "string",
+              "maxLength": 128,
+              "description": "Optional participant-entered label; not used to recommend or change medication."
+            },
+            "note": {
+              "type": "string",
+              "maxLength": 500
+            }
+          }
+        },
+        {
+          "title": "Environmental exposure",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "exposures"
+          ],
+          "properties": {
+            "exposures": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "enum": [
+                  "pollen",
+                  "dust",
+                  "mold",
+                  "pets",
+                  "smoke",
+                  "air_pollution",
+                  "cold_air",
+                  "humidity",
+                  "strong_odor",
+                  "respiratory_infection_contact",
+                  "other"
+                ]
+              }
+            },
+            "location_context": {
+              "enum": [
+                "home",
+                "school_or_work",
+                "outdoors",
+                "travel",
+                "other",
+                "unknown"
+              ]
+            },
+            "note": {
+              "type": "string",
+              "maxLength": 500
+            }
+          }
+        },
+        {
+          "title": "Sleep observation",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "sleep_quality"
+          ],
+          "properties": {
+            "sleep_quality": {
+              "enum": [
+                "good",
+                "fair",
+                "poor",
+                "not_assessed"
+              ]
+            },
+            "snoring_reported": {
+              "type": "boolean"
+            },
+            "night_cough_reported": {
+              "type": "boolean"
+            },
+            "note": {
+              "type": "string",
+              "maxLength": 500
+            }
+          }
+        },
+        {
+          "title": "Audio recording reference",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "recording_id",
+            "storage_reference"
+          ],
+          "properties": {
+            "recording_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "storage_reference": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256,
+              "description": "Opaque ID in separately protected storage; never a public URL."
+            },
+            "audio_quality_status": {
+              "enum": [
+                "pending",
+                "accepted",
+                "rejected",
+                "needs_review"
+              ]
+            }
+          }
+        },
+        {
+          "title": "Clinical review",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "reviewer_pseudonym",
+            "reviewed"
+          ],
+          "properties": {
+            "reviewer_pseudonym": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "reviewed": {
+              "const": true
+            },
+            "summary": {
+              "type": "string",
+              "maxLength": 1000
+            },
+            "action_plan_reviewed": {
+              "type": "boolean"
+            }
+          }
+        },
+        {
+          "title": "Care encounter",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "care_setting"
+          ],
+          "properties": {
+            "care_setting": {
+              "enum": [
+                "primary_care",
+                "specialist",
+                "urgent_care",
+                "emergency_department",
+                "hospital",
+                "telehealth",
+                "other"
+              ]
+            },
+            "reason_category": {
+              "enum": [
+                "routine_follow_up",
+                "respiratory_symptoms",
+                "asthma_exacerbation_reported",
+                "other",
+                "not_recorded"
+              ]
+            },
+            "discharge_document_reference": {
+              "type": "string",
+              "maxLength": 256,
+              "description": "Opaque reference in protected document storage."
+            }
+          }
+        },
+        {
+          "title": "Other observation",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "category",
+            "note"
+          ],
+          "properties": {
+            "category": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "note": {
+              "type": "string",
+              "maxLength": 1000
+            }
+          }
+        }
+      ]
+    }
+  }
+}
