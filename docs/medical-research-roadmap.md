@@ -1,0 +1,143 @@
+# OpenBioAcoustics Medical Research and Product Derivation Roadmap
+
+**Version:** 1.0.0  
+**Date:** 2026-12-23  
+**Status:** Active plan; phase gates are evidence-based, not calendar promises.
+
+## Objective
+
+Build an internationally grounded, first-principles research program for respiratory health, with asthma as the initial use case. Translate validated knowledge into a safe, reproducible app + web research system. Do not build features merely because a sensor or AI model makes them technically possible.
+
+## Workstream A — Foundational respiratory medicine
+
+### A1. Anatomy and respiratory biophysics
+- Map upper/lower airway anatomy, conducting vs respiratory zones, small airways, alveoli, pulmonary circulation, pleura, chest wall and respiratory muscles.
+- Derive pressure-flow, resistance, compliance, elastic recoil, turbulent flow, airway closure and ventilation/perfusion relationships.
+- Deliver: annotated concept map, glossary, equations with assumptions, source ledger and open questions.
+
+### A2. Respiratory physiology
+- Study neural/chemical control, respiratory drive, work of breathing, respiratory cycle, gas exchange, oxygen/CO2 transport, sleep, exercise and autonomic effects.
+- Deliver: causal diagrams and a table connecting physiological constructs to valid measurement methods.
+
+### A3. Asthma mechanisms and heterogeneity
+- Study airway epithelium, inflammation, Type 2 and non-Type 2 mechanisms, eosinophils, mast cells, IgE, cytokine pathways, bronchoconstriction, mucus, airway remodeling, small-airway dysfunction, viral triggers and comorbidities.
+- Separate diagnosis, symptom control, lung function, inflammatory activity and future exacerbation risk.
+- Deliver: phenotype/endotype evidence map; no single "asthma score" assumption.
+
+### A4. Differential and comorbid conditions
+- Study conditions that can mimic, coexist with or modify respiratory signals: upper-airway disorders/inducible laryngeal obstruction, rhinitis/rhinosinusitis, reflux, sleep-disordered breathing, obesity/deconditioning, COPD, bronchiectasis, infection and cardiac causes.
+- Deliver: differential-context map for research interpretation, not an automated diagnosis engine.
+
+## Workstream B — Acoustic and multimodal measurement science
+
+### B1. Respiratory acoustics
+- Study normal breath sounds, tracheal/bronchial/vesicular sound transmission, wheeze, crackles, stridor, cough phases and respiratory timing.
+- Derive how flow, airway geometry, wall vibration, tissue transmission, sensor placement and environment affect observed signals.
+- Deliver: event taxonomy, annotation manual, recording protocol and inter-rater reliability plan.
+
+### B2. Signal acquisition and quality
+- Characterize phone and external microphone frequency response, sampling, gain control, automatic processing, clipping, noise floor, channel routing, placement and device-specific behavior.
+- Distinguish true silence, low-level breathing, microphone muting, Android audio-policy silencing and capture failure.
+- Deliver: device characterization matrix, calibrated/synthetic fixtures, quality flags and repeatability report.
+
+### B3. Clinical measurement modalities
+- Review spirometry, PEF, oscillometry/forced oscillation, FeNO, pulse oximetry, respiratory inductance plethysmography and other feasible reference signals.
+- For each: measurand, protocol, calibration, quality criteria, repeatability, contraindications/limitations, age applicability and clinical reference standard.
+- Deliver: modality-to-question matrix; no sensor is treated as interchangeable with another.
+
+### B4. Synchronization and multimodal fusion
+- Define event-time vs entry-time, clock drift, synchronization uncertainty, missingness and cross-device provenance.
+- Deliver: versioned event schema and uncertainty-aware synchronization tests.
+
+## Workstream C — Global evidence and data assets
+
+### C1. Guideline and standards surveillance
+- Maintain a dated registry of GINA, ATS, ERS, NHLBI and other relevant national/international guidance and technical standards.
+- Record versions, target populations, publication dates and superseded status.
+- Never copy or redistribute copyrighted guideline PDFs/text without permission.
+
+### C2. Research literature
+- Search PubMed/MEDLINE, Europe PMC, Crossref, Cochrane, clinical trial registries, IEEE and relevant society journals.
+- Prioritize systematic reviews for mapping, then inspect the primary studies underlying important claims.
+- Record negative, null and conflicting findings.
+- Deliver: evidence ledger with DOI/PMID, population, design, device, reference standard, outcome, limitations and evidence grade.
+
+### C3. Open datasets
+- Inventory respiratory sound, cough, lung-function, wearable and multimodal datasets.
+- Audit licenses, consent/provenance, age and disease composition, recording protocol, label source, device, missingness, duplicate participants and patient leakage.
+- Deliver: dataset cards and a go/no-go decision per dataset.
+
+## Workstream D — Pediatric and family-centered research
+
+- Treat children as a distinct population with age/development-aware physiology, reference values, device fit and validation.
+- Establish separate pediatric/adult analysis plans; never transfer adult thresholds or models by default.
+- Family motivation does not authorize data collection. Any child study requires applicable ethics review, guardian permission and child assent.
+- Build family controls around data ownership, guardian role, child privacy, age-appropriate transparency, withdrawal and access logs.
+- Deliver: pediatric safety and measurement requirements before any child-facing feature or model.
+
+## Workstream E — Longitudinal science
+
+- Separate within-person change from between-person differences.
+- Establish baseline duration, data completeness, day-to-day variability, seasonality, device changes and contextual confounders before defining anomaly thresholds.
+- Link symptom events, medication-use records, PEF/spirometry, audio, sleep and environmental exposures with explicit timestamps and provenance.
+- Distinguish retrospective association, contemporaneous state estimation and prospective prediction.
+- Deliver: preregistered hypotheses, analysis plans and external validation design.
+
+## Workstream F — App + web product derivation
+
+The software should be derived from validated scientific requirements:
+1. Consent and participant-controlled local data.
+2. High-quality, explicit, local-first capture.
+3. Structured symptom/measurement/environment timeline.
+4. Data-quality and device-quality reporting.
+5. Research annotation and adjudication.
+6. Transparent personal longitudinal visualization.
+7. Clinician-reviewed exports and research workflows.
+8. Only later, validated alerts or decision support with defined claim boundaries.
+
+No feature may imply a diagnosis, rule out an exacerbation or replace a clinician-authored asthma action plan.
+
+## Phase gates
+
+### Gate 0 — Knowledge foundation
+- Research charter accepted.
+- Evidence grading and source registry implemented.
+- Anatomy/physiology/pathophysiology knowledge map reviewed.
+- Core questions and uncertainties documented.
+
+### Gate 1 — Measurement validity
+- Recording protocol and device matrix reproducible.
+- Synthetic and bench tests pass.
+- Audio quality, silencing, clipping, noise and placement failure modes measured.
+- Reference modalities and limitations documented.
+
+### Gate 2 — Research data integrity
+- Consent-scoped, pseudonymous, append-only event model.
+- Encryption, recovery, export/deletion and audit behavior tested.
+- No real patient data used in destructive instrumentation tests.
+- Dataset provenance and label audits completed.
+
+### Gate 3 — Analytical validity
+- Preregistered feature definitions.
+- Patient-disjoint, device/site-held-out validation.
+- Confidence intervals, calibration, subgroup and false-alert analyses.
+- Independent replication where feasible.
+
+### Gate 4 — Clinical validity and utility
+- Prospective external validation in the intended population and workflow.
+- Pediatric evidence separate from adult evidence.
+- Clinician review, safety case, human-factors and regulatory review.
+- Only then consider clinical claims or decision-support deployment.
+
+## Immediate next actions
+
+1. Establish the literature/source registry and evidence schema.
+2. Build the anatomy → physiology → pathophysiology → observable signal concept map.
+3. Review the current 2026 GINA strategy and summary guide, extracting concepts in original words and linking to the official documents.
+4. Review ERS oscillometry standards, respiratory sound terminology/measurement standards, ATS FeNO guidance and ERS cough guidance.
+5. Map each existing app feature to the research charter; mark unsupported or premature features as experimental, revise or defer.
+6. Produce the first evidence report on asthma mechanisms and what home acoustic monitoring can and cannot measure.
+
+## Decision rule
+
+Scientific validity outranks feature count, demo polish, model novelty and shipping speed. When evidence is weak, the product should display uncertainty or omit the inference—not invent confidence.
