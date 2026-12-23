@@ -1,7 +1,7 @@
 'use strict';
 const assert = require('node:assert/strict');
 const { test } = require('node:test');
-const { analyzeWithinPersonReference } = require('../src/baseline/within-person-reference.cjs');
+const { analyzeWithinPersonReference } = require('../../src/baseline/within-person-reference.cjs');
 
 const config = { minValidObservations: 5, minSpanDays: 4 };
 function row(i, value, overrides = {}) {
