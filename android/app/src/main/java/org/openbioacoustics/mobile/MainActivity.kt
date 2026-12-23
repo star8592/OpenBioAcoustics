@@ -60,7 +60,7 @@ class MainActivity : Activity() {
         val stateTime = prefs.getLong("state_time_ms", 0L)
         val fresh = System.currentTimeMillis() - stateTime <= 15_000L
         val partialCount = File(filesDir, "encrypted-recordings").listFiles()?.count { it.extension == "partial" } ?: 0
-        val recoveryNote = if (partialCount > 0) "\\n发现 $partialCount 个未完成加密分段，已保留待检查，不会作为有效录音。" else ""
+        val recoveryNote = if (partialCount > 0) "\n发现 $partialCount 个未完成加密分段，已保留待检查，不会作为有效录音。" else ""
         when {
             state.startsWith("recording:") && fresh -> {
                 status.text = "录音中：PCM ${state.substringAfter(":")} Hz / 16-bit / 单声道\n可通过应用或持续通知停止录音。"
@@ -78,7 +78,8 @@ class MainActivity : Activity() {
                 stopButton.isEnabled = false
             }
             else -> {
-                if (state == "stopped") status.text = "录音已停止。已完成的加密分段保存在本机。$recoveryNote"\n                else if (partialCount > 0) status.text = "发现未完成录音分段，已保留待检查。$recoveryNote"
+                if (state == "stopped") status.text = "录音已停止。已完成的加密分段保存在本机。$recoveryNote"
+                else if (partialCount > 0) status.text = "发现未完成录音分段，已保留待检查。$recoveryNote"
                 startButton.isEnabled = true
                 stopButton.isEnabled = false
             }
