@@ -205,3 +205,11 @@ Scientific validity outranks feature count, demo polish, model novelty and shipp
 - New rule: every prospective index-time baseline may use only data available before that index time; document baseline freeze time, prediction horizon and label ascertainment.
 - Keep sustained phonation, cough, respiratory audio, PEF, spirometry and FeNO as separate modalities with separate measurement validity.
 - No pediatric extrapolation from adult cohorts. No clinical prediction claims from generic signal descriptors.
+ 
+### Research sprint 9 — multimodal temporal integrity and updated pediatric evidence
+- Added `src/timeline/temporal-alignment.cjs` to associate timestamped clinical/participant observations with recording intervals using event-clock and recording-clock uncertainty.
+- Outputs definitely-inside, definitely-outside or boundary/clock-uncertainty states; never forces an exact match when uncertainty intervals overlap boundaries.
+- Added tests for timezone normalization, uncertain boundaries, disjoint intervals, missing uncertainty, invalid timestamps and immutability.
+- Expanded the evidence ledger with pediatric impedance-plus-lung-sound monitoring, TACTICAS voice, AWARE smartphone acoustic study, pediatric telemedicine recommendations and a 2026 multimodal wearable scoping review.
+- Architecture decision: voice, cough, auscultation, chest movement/impedance, PEF, spirometry, FeNO and medication events remain distinct modalities. Temporal alignment precedes correlation; no causal or predictive claim is inferred from co-occurrence.
+- Pediatric near-term product value: structured symptom tracking, adherence/context records, pre-visit summaries and clinician-reviewed exports. Pediatric predictive alerts remain unvalidated.
