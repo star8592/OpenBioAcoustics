@@ -114,3 +114,7 @@ cat normalized-mono-f32le.pcm | cargo run --release --bin analyze_frames -- 1600
 cargo run --release --bin analyze_frames -- --self-test
 ```
 Arguments are sample rate (Hz), frame length (ms) and hop length (ms). The output feature-set identifier is `generic_audio_frame_descriptors_v1`. The self-test emits synthetic data only. This CLI currently accepts already-decoded PCM; it is not an audio-file decoder and must not silently resample or normalize input.
+
+## 11. Independent numerical reference check
+
+`scripts/verify-acoustic-reference.py` is a standard-library-only direct-DFT reference implementation. It generates deterministic float32 multi-tone PCM, runs the Rust CLI, and compares selected frames for RMS, zero-crossing rate, spectral centroid, spectral flatness and broad-band energy fractions. It is an implementation-consistency check on synthetic signals, not a physiological or clinical validation. It runs in Research CI.
