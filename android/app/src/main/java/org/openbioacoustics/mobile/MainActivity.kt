@@ -24,7 +24,11 @@ class MainActivity : Activity() {
         override fun onReceive(context: Context?, intent: Intent?) {
             val state = intent?.getStringExtra(AudioCaptureService.EXTRA_STATE) ?: return
             status.text = when {
-                state.startsWith("recording:") -> "录音中：PCM ${state.substringAfter(':')} Hz / 16-bit / 单声道\n每10秒生成一个独立 AES-GCM 加密文件。"
+                state.startsWith("recording:") -> {
+                    val rate = state.substringAfter(":").substringBefore(":")
+                    val warning = if (state.endsWith(":silenced")) "警告：Android 音频框架正在静音输入，请检查麦克风隐私设置或并发录音。" else ""
+                    "录音中：PCM $rate Hz / 16-bit / 单声道\n$warning\n每10秒生成一个独立 AES-GCM 加密文件。"
+                }
                 state == "stopped" -> "录音已停止。已完成的加密分段保存在本机。"
                 state == "permission_denied" -> "未获得麦克风权限，录音未启动。"
                 state.startsWith("error:") -> "录音失败：$state"
@@ -63,7 +67,9 @@ class MainActivity : Activity() {
         val recoveryNote = if (partialCount > 0) "\n发现 $partialCount 个未完成加密分段，已保留待检查，不会作为有效录音。" else ""
         when {
             state.startsWith("recording:") && fresh -> {
-                status.text = "录音中：PCM ${state.substringAfter(":")} Hz / 16-bit / 单声道\n可通过应用或持续通知停止录音。"
+                val rate = state.substringAfter(":").substringBefore(":")
+                val warning = if (state.endsWith(":silenced")) "警告：Android 音频框架正在静音输入，请检查麦克风隐私设置或并发录音。\n" else ""
+                status.text = "$warning录音中：PCM $rate Hz / 16-bit / 单声道\n可通过应用或持续通知停止录音。"
                 startButton.isEnabled = false
                 stopButton.isEnabled = true
             }
