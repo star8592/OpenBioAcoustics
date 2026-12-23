@@ -1,0 +1,17 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const html=fs.readFileSync('web/timeline.html','utf8'),script=html.split('<script>',2)[1].split('</script>',1)[0];
+new vm.Script(script);
+assert(script.includes("storageKey='oba-vault-v1'"),'timeline must read the existing encrypted diary vault');
+assert(script.includes("PBKDF2")&&script.includes("AES-GCM"),'timeline must use the same encryption derivation and cipher');
+assert(script.includes('async function renderChart(points)')===false,'chart function should be synchronous');
+assert(script.includes('function renderChart(points)'),'must render longitudinal PEF chart');
+assert(script.includes("localStorage.getItem(storageKey)"),'must read local encrypted vault');
+assert(!/fetch\s*\(|XMLHttpRequest|sendBeacon/.test(script),'timeline must not transmit health records');
+assert(script.includes("rows=[];$('dashboard').classList.add('hidden')"),'lock must clear in-memory records');
+assert(html.includes('不构成风险分区')&&html.includes('不构成风险分区')===true,'must avoid clinical risk-zone claims');
+for(const id of ['password','open','status','dashboard','count','pefCount','symptomCount','chart','pefSummary','events','lock'])assert(html.includes('id="'+id+'"'),'missing DOM id '+id);
+console.log('TIMELINE_SCRIPT_SYNTAX_PASS');
+console.log('TIMELINE_SAME_ENCRYPTED_VAULT_PASS');
+console.log('TIMELINE_NO_NETWORK_TRANSMISSION_PASS');
+console.log('TIMELINE_LOCK_CLEARS_MEMORY_PASS');
+console.log('TIMELINE_CLINICAL_BOUNDARY_PASS');
