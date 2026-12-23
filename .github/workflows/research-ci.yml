@@ -13,4 +13,5 @@ jobs:
           node-version: 22
       - run: cargo test --all-targets
       - run: cargo run --bin analyze_pcm -- --self-test
+      - run: cargo run --bin analyze_frames -- --self-test
       - run: node --test web/tests/*.test.cjs
