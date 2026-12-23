@@ -40,3 +40,6 @@ SDK packages must be installed through Google's official SDK Manager after the S
 - [Microphone foreground service type](https://developer.android.com/develop/background-work/services/fgs/service-types#microphone): microphone FGS declaration and runtime prerequisites.
 - [Foreground-service background-start restrictions](https://developer.android.com/develop/background-work/services/fgs/restrictions-bg-start): Android 12+ and Android 14+ restrictions; capture must be initiated while the Activity is visible.
 - [Android Gradle Plugin compatibility](https://developer.android.com/build/releases/about-agp): pinned AGP/Gradle/JDK compatibility matrix.
+- Persistent capture-state heartbeat (5-second interval) lets the Activity distinguish an active session from a stale/interrupted one after recreation.
+- A visible notification action lets the user stop recording without reopening the Activity.
+- Interrupted `.partial` chunks are retained for forensic/recovery handling and are never represented as authenticated complete recordings.
