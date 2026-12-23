@@ -27,4 +27,5 @@ function buildEpisodeReview({events,subjectPseudonym,lookbackDays=14,followupDay
   return {episode_event_id:anchor.event_id,subject_pseudonym:subjectPseudonym,anchor_type:anchor.event_type,anchor_label:labels[anchor.event_type],anchor_time:anchor.occurred_at,anchor_time_uncertainty_ms:anchor._error,anchor_certainty:anchor.certainty||'unknown',anchor_source:anchor.source||'unknown',interpretation:anchor.event_type==='clinician_adjudicated_exacerbation'?'Clinician-adjudicated anchor; temporal context only, not causal attribution.':'Participant/caregiver-reported worsening; not a clinician-confirmed exacerbation.',lookback_days:lookbackDays,followup_days:followupDays,context_events:relevant.map(e=>({event_id:e.event_id,event_type:e.event_type,occurred_at:e.occurred_at,time_uncertainty_ms:e._error,certainty:e.certainty||'unknown',source:e.source||'unknown',phase:e.phase,lag_interval_ms:e.lag_interval_ms,notes:e.notes||null}))};
  });
 }
-module.exports={buildEpisodeReview};
+if (typeof module !== 'undefined' && module.exports) module.exports={buildEpisodeReview};
+if (typeof window !== 'undefined') window.buildEpisodeReview=buildEpisodeReview;
