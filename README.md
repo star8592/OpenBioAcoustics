@@ -17,6 +17,8 @@ Researchers, clinicians, engineers and patient advocates are welcome. See docs/r
 
 The local-first research UI currently includes:
 - `web/registry.html`: consent-scope-gated pseudonymized recording manifest builder (metadata only; no audio upload).
+- `web/timeline.html`: read-only longitudinal view of the existing encrypted local symptom/peak-flow diary.
+- `schemas/longitudinal-observation.schema.json` and `docs/longitudinal-respiratory-data-model.md`: versioned event model for future longitudinal ingestion.
 - `web/manifest.webmanifest` and `web/sw.js`: installable PWA shell with a strict static-page cache allowlist; no recordings, diary records or arbitrary URLs are cached.
 - `web/annotator.html`: local audio waveform and event annotation.
 - `web/reviewer.html`: pairwise annotation comparison and human adjudication.
