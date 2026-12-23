@@ -6,7 +6,7 @@ Native Android capture prototype. This is a separate Android application project
 
 - User explicitly starts capture while the Activity is visible.
 - Android microphone foreground service keeps an ongoing capture session visible through a notification.
-- PCM mono, 48 kHz, 16-bit audio is written into 10-second independent chunks.
+- PCM mono, 16-bit audio; negotiates 48 kHz, 44.1 kHz, then 16 kHz according to device support is written into 10-second independent chunks.
 - Every chunk is encrypted with AES-256-GCM using a non-exportable Android Keystore key.
 - The encrypted chunk is finalized through a temporary file and renamed only after the GCM tag is written.
 - Audio is stored under app-private internal storage. No network permission or upload path is present.
@@ -31,5 +31,5 @@ SDK packages must be installed through Google's official SDK Manager after the S
 - Build and install on both connected Samsung test phones (Android 15/API 35 and Android 16/API 36).
 - Test permission denial, permission revocation, microphone contention, incoming calls, lock screen, app switch, screen off, battery saver, storage exhaustion and process death.
 - Verify encrypted chunk decryption, GCM tag rejection after tampering, chunk recovery after forced termination and actual audio sample format.
-- Test microphone source, device processing, gain, clipping and frequency response per device.
+- Test microphone source, device processing, gain, clipping and frequency response per device. `AudioRecord` does not guarantee 48 kHz on every device; actual negotiated rate is stored in each encrypted chunk header.
 - No clinical interpretation, diagnostic claim, emergency prediction or treatment recommendation.
