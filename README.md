@@ -48,5 +48,6 @@ The product roadmap is derived from respiratory medicine and measurement science
 - `src/acoustics.rs`: frame-level generic audio descriptors (RMS, zero-crossing rate, spectral centroid/flatness and broad-band energy fractions); explicitly non-diagnostic.
 - `src/bin/analyze_frames.rs`: stdin mono normalized float32 PCM to versioned JSON frame-feature output; supports `--self-test`.
 - `docs/respiratory-audio-acquisition-protocol.md`: task-separated acquisition, device metadata, quality control, annotation and pediatric/privacy safeguards.
+- `docs/respiratory-digital-biomarker-evidence-ledger-2026.md`: dated evidence review with design implications and explicit evidence gaps.
 
 The initial scientific focus is anatomy → biophysics → physiology → pathophysiology → observable signals → measurement validity → longitudinal research. Clinical claims remain out of scope until independently validated.
