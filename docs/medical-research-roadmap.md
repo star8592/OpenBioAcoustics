@@ -216,3 +216,13 @@ Scientific validity outranks feature count, demo polish, model novelty and shipp
 - Added schema v1.2.0 with optional `time_uncertainty_ms` bound on `observed_at`; keeps event occurrence time separate from record-entry time and never assumes unknown clock uncertainty is zero.
 - Temporal alignment implementation requires explicit event and recording uncertainty bounds and emits conservative three-state association rather than false precision.
 - v1.1.0 remains immutable; v1.2.0 is additive and versioned. Existing adapter remains explicitly pinned to v1.1.0 until a separate migration/test is approved.
+ 
+### Research sprint 10 — first-principles trigger, susceptibility and time framework
+- Added `docs/asthma-trigger-susceptibility-time-framework-v1.0.md` based on GINA 2026 and peer-reviewed evidence.
+- Reframed the research target from sensor anomaly detection to personalized trigger discovery: stable phenotype → dynamic susceptibility → timestamped exposure → interacting factors → early changes → separately adjudicated outcomes.
+- Added infection, pollen/sensitization, weather/temperature-change, exertion, night/circadian patterns, medication adherence, pollutants, indoor exposures, comorbidities and life-routine context.
+- Explicitly separates external trigger from susceptibility, early signal, outcome and confounder. Night-time symptoms are treated as a time-of-day/control marker, not simplistically as an external trigger.
+- Added N-of-1/time-stratified within-person analysis requirements, lag windows, comparison periods, confounder handling, minimum sample gates and uncertainty reporting.
+- Added three distinct prediction/safety tasks: environmental heads-up, personalized risk-state research, and immediate emergency safety routing.
+- Corrected public example: available reporting attributes Barbie Hsu's death to influenza-associated pneumonia; it does not establish asthma as the cause.
+- Next engineering gate: versioned trigger/exposure schemas, unified timeline, episode adjudication and descriptive within-person lag analysis before any predictive model.
