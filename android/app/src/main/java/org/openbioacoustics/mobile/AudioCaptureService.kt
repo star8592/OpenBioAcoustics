@@ -23,7 +23,7 @@ class AudioCaptureService : Service() {
         const val EXTRA_STATE = "state"
         private const val CHANNEL_ID = "oba_audio_capture"
         private const val NOTIFICATION_ID = 4101
-        private const val SAMPLE_RATE = 48_000
+        private val SAMPLE_RATES = intArrayOf(48_000, 44_100, 16_000)
     }
 
     @Volatile private var running = false
@@ -78,26 +78,42 @@ class AudioCaptureService : Service() {
         var localRecorder: AudioRecord? = null
         var terminalState = "stopped"
         try {
-            val minBytes = AudioRecord.getMinBufferSize(
-                SAMPLE_RATE,
-                AudioFormat.CHANNEL_IN_MONO,
-                AudioFormat.ENCODING_PCM_16BIT
-            )
-            check(minBytes > 0) { "This device does not support the requested PCM capture format" }
-            val bufferBytes = maxOf(minBytes * 2, SAMPLE_RATE * 2)
-            localRecorder = AudioRecord(
-                MediaRecorder.AudioSource.MIC,
-                SAMPLE_RATE,
-                AudioFormat.CHANNEL_IN_MONO,
-                AudioFormat.ENCODING_PCM_16BIT,
-                bufferBytes
-            )
-            check(localRecorder.state == AudioRecord.STATE_INITIALIZED) { "AudioRecord initialization failed" }
+            var selectedRecorder: AudioRecord? = null
+            var selectedRate = 0
+            var bufferBytes = 0
+            for (rate in SAMPLE_RATES) {
+                val minBytes = AudioRecord.getMinBufferSize(
+                    rate,
+                    AudioFormat.CHANNEL_IN_MONO,
+                    AudioFormat.ENCODING_PCM_16BIT
+                )
+                if (minBytes <= 0) continue
+                val candidateBufferBytes = maxOf(minBytes * 2, rate * 2)
+                val candidate = runCatching {
+                    AudioRecord(
+                        MediaRecorder.AudioSource.MIC,
+                        rate,
+                        AudioFormat.CHANNEL_IN_MONO,
+                        AudioFormat.ENCODING_PCM_16BIT,
+                        candidateBufferBytes
+                    )
+                }.getOrNull() ?: continue
+                if (candidate.state == AudioRecord.STATE_INITIALIZED) {
+                    selectedRecorder = candidate
+                    selectedRate = candidate.sampleRate
+                    bufferBytes = candidateBufferBytes
+                    break
+                }
+                candidate.release()
+            }
+            localRecorder = checkNotNull(selectedRecorder) {
+                "No supported PCM capture rate found (48 kHz, 44.1 kHz, 16 kHz)"
+            }
             recorder = localRecorder
             val outputDir = File(filesDir, "encrypted-recordings")
-            writer = EncryptedChunkWriter(outputDir, SAMPLE_RATE, 10)
+            writer = EncryptedChunkWriter(outputDir, selectedRate, 10)
             localRecorder.startRecording()
-            publishState("recording")
+            publishState("recording:$selectedRate")
             val samples = ShortArray(bufferBytes / 2)
             while (running) {
                 val count = localRecorder.read(samples, 0, samples.size, AudioRecord.READ_BLOCKING)
@@ -133,7 +149,7 @@ class AudioCaptureService : Service() {
     private fun publishState(state: String) {
         sendBroadcast(Intent(ACTION_STATE).setPackage(packageName).putExtra(EXTRA_STATE, state))
         val text = when {
-            state == "recording" -> "录音正在本机加密保存"
+            state.startsWith("recording:") -> "录音正在本机加密保存"
             state.startsWith("error:") -> "录音异常：请检查应用"
             else -> "录音已停止"
         }
