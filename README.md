@@ -57,3 +57,5 @@ The initial scientific focus is anatomy → biophysics → physiology → pathop
 
 - `schemas/longitudinal-observation-v1.2.0.schema.json`: additive event-time uncertainty contract for safe multimodal temporal association.
 - `src/timeline/temporal-alignment.cjs`: consumes explicit event and recording clock uncertainty; missing uncertainty is rejected.
+
+- `docs/asthma-trigger-susceptibility-time-framework-v1.0.md`: first-principles framework for personal trigger discovery, susceptibility, exposure interactions, lagged outcomes, night-time patterns, and safety boundaries.
