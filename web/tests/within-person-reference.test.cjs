@@ -7,7 +7,8 @@ const config = { minValidObservations: 5, minSpanDays: 4 };
 function row(i, value, overrides = {}) {
   return {
     event_id: 'e' + i,
-    feature_key: 'cough_rate',\n    unit: 'events/min',
+    feature_key: 'cough_rate',
+    unit: 'events/min',
     modality: 'audio_derived',
     protocol_version: 'cough-v1',
     device_signature: 'phone-model-a|mic-bottom|48k-mono',
