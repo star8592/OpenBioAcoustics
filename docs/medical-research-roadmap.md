@@ -178,3 +178,12 @@ Scientific validity outranks feature count, demo polish, model novelty and shipp
 - The caller must explicitly provide minimum observation count and time span; no universal clinical threshold is hard-coded.
 - Synthetic tests cover participant isolation, device mismatch, time ordering, quality rejection, duplicate IDs, zero MAD and order invariance.
 - This component is descriptive only and is not connected to the user-facing timeline or any alert/clinical decision path.
+ 
+### Research sprint 5 — schema-grounded pulmonary measurement adapter
+- Added an explicit adapter from longitudinal v1.1.0 records to numeric research features.
+- Supports raw spirometry FEV1/FVC/ratio, FeNO ppb and frequency-specific oscillometry resistance/reactance.
+- Preserves device, protocol, reference equation, bronchodilator context, participant pseudonym, unit and measurement quality.
+- Unacceptable/questionable quality remains review-only; missing values are never imputed as zero.
+- Duplicate oscillometry frequency bins are rejected rather than averaged without a preregistered replicate protocol.
+- Pulse oximetry, symptom reports and acoustic labels are not silently collapsed into the same numeric asthma feature space.
+- Adapter is research-only and not connected to UI alerts or clinical decision pathways.
