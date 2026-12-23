@@ -1,0 +1,77 @@
+# Evidence Registry and Review Standard
+
+**Version:** 1.0.0  
+**Last reviewed:** 2026-12-23
+
+## Purpose
+
+Provide a reproducible, source-traceable system for translating global respiratory medicine and measurement science into software requirements. This registry is an index and review policy, not a substitute for the full source documents.
+
+## Evidence record schema (human-readable contract)
+
+Each source record must include:
+
+- `source_id`: stable internal identifier.
+- `title`, `authors_or_organization`, `publication_date`, `version`.
+- `source_type`: guideline, technical_standard, systematic_review, meta_analysis, randomized_trial, cohort, diagnostic_accuracy, mechanistic_study, dataset, regulatory_or_platform_standard.
+- `url`, `doi`, `pmid` where available.
+- `population`: age bands, disease phenotype, setting, geography and relevant exclusions.
+- `question`: the clinical, physiological or engineering question addressed.
+- `methods`: study design, modality, device, protocol, sample size and comparator/reference standard.
+- `findings`: original-language paraphrase; do not paste copyrighted passages.
+- `limitations`: bias, uncertainty, generalizability, missingness, conflicts and replication status.
+- `evidence_grade`: guideline_consensus, systematic_evidence, primary_clinical, mechanistic, engineering_hypothesis, unresolved.
+- `claim_boundary`: what the source does not establish.
+- `reviewed_on`, `reviewer`, `supersedes`, `status`.
+
+## Review rules
+
+1. Use the latest official guideline/standard, but preserve prior versions and mark them superseded rather than silently overwriting history.
+2. A guideline recommendation and a mechanistic hypothesis are different evidence types.
+3. Systematic reviews are maps; important claims must be traced to primary studies and their populations/methods.
+4. A model's reported accuracy is uninterpretable without cohort construction, patient-level split, prevalence, reference standard, confidence intervals and external validation.
+5. Record null/negative findings and disagreement between studies.
+6. Do not pool pediatric and adult performance without a justified design and subgroup reporting.
+7. Do not assume smartphone microphone measurements are equivalent to calibrated clinical instruments.
+8. Do not infer attack prediction, airway inflammation, oxygenation or treatment response from audio alone.
+9. Review copyright and dataset licenses before copying, storing or redistributing material.
+10. All evidence summaries must distinguish fact, interpretation and open question.
+
+## Initial authoritative source registry
+
+### Asthma management and risk
+
+- **GINA 2026 Strategy Report** — official source, 2026 update: https://ginasthma.org/2026-gina-strategy-report/
+  - Use for current global asthma concepts, diagnosis/management framework, symptom control vs future risk, exacerbation context, children/adolescents/adults and severe asthma.
+  - Copyright: link to the official report; do not reproduce or redistribute its PDF/text without permission.
+- **GINA 2026 Summary Guide** — official source: https://ginasthma.org/2026-gina-summary-guide/
+  - A health-professional summary for adults, adolescents and children 6–11 years; confirm the exact age scope of every recommendation.
+- **NHLBI Asthma Treatment and Action Plan** — https://www.nhlbi.nih.gov/health/asthma/treatment-action-plan
+  - Useful patient-facing explanation of clinician-developed written action plans; the software must not create treatment instructions or thresholds on its own.
+
+### Respiratory mechanics and measurement
+
+- **ERS Technical Standards for Respiratory Oscillometry (2020)** — DOI: 10.1183/13993003.00753-2019; https://publications.ersnet.org/content/erj/55/2/1900753
+  - Covers respiratory-system impedance during quiet tidal breathing, device characterization, calibration, acquisition and quality issues.
+- **ATS FeNO Clinical Practice Guideline (2011)** — https://pmc.ncbi.nlm.nih.gov/articles/PMC4408724/
+  - Foundational guidance for interpretation of exhaled nitric oxide; review for later updates before using clinically.
+- **ERS Guidelines on Diagnosis and Treatment of Chronic Cough in Adults and Children (2020 publication)** — https://publications.ersnet.org/content/erj/55/1/1901136
+  - Important for cough mechanisms, evaluation and pediatric/adult distinctions; verify current updates before deriving clinical pathways.
+
+### Android acquisition and platform behavior
+
+- **Android AudioRecord API** — https://developer.android.com/reference/android/media/AudioRecord
+- **Android AudioRecordingConfiguration** — https://developer.android.com/reference/android/media/AudioRecordingConfiguration
+- **Android sharing audio input** — https://developer.android.com/media/platform/sharing-audio-input
+- **Android microphone foreground service requirements** — https://developer.android.com/develop/background-work/services/fgs/service-types#microphone
+  - These sources describe platform capture behavior, not clinical measurement validity.
+
+## Initial research hypotheses to investigate (not established facts)
+
+1. Within-person respiratory acoustic features may show measurable change during some respiratory-state changes.
+2. Some acoustic features may be complementary to, but not substitutes for, PEF, spirometry, oscillometry or inflammatory biomarkers.
+3. A multi-signal longitudinal model may better characterize context than audio-only models.
+4. Personal baselines may reduce some between-person variability, but require adequate baseline duration and control for season, growth, device and environment.
+5. Consumer phone microphones may be suitable for selected research endpoints only after device-specific characterization and repeatability testing.
+
+Each hypothesis requires an explicit study design and falsification criteria before being used in product claims.
