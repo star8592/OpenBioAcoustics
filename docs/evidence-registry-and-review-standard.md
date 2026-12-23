@@ -97,3 +97,20 @@ Each hypothesis requires an explicit study design and falsification criteria bef
 ### Dataset records
 
 See `docs/respiratory-dataset-catalog.md` for candidate dataset intake and audit status. No dataset is approved for model training until license, consent/provenance, participant-level split, label and representativeness checks are completed.
+### Pediatric diagnostic and digital auscultation evidence (reviewed 2026-12-23)
+
+- **GINA 2026 Strategy Report, diagnosis of asthma in children 5 years and younger.** Official report: https://ginasthma.org/2026-gina-strategy-report/
+  - Diagnosis is clinically challenging and relies on compatible recurrent symptom history, consideration of alternative causes and timely clinical response, with reassessment where diagnosis remains provisional.
+  - Claim boundary: this clinical framework must not be reduced to a wheeze-audio classifier or automated app diagnosis.
+- **Digital respiratory sound analysis in children: a narrative review of adventitious sound recognition and clinical translation.** https://tp.amegroups.org/article/view/165147
+  - Highlights acquisition standardization, signal-quality checks, respiratory-phase separation, event detection and the gap between sound-event recognition and disease-level prediction/clinical utility.
+  - Claim boundary: narrative review; it does not establish clinical effectiveness for a specific app or model.
+- **Park et al. Artificial Intelligence Models for Pediatric Lung Sound Analysis: Systematic Review and Meta-Analysis.** PubMed: https://pubmed.ncbi.nlm.nih.gov/40249944/
+  - Reports pooled wheeze-detection sensitivity/specificity but also substantial heterogeneity, small single-center datasets and limited external validation.
+  - Claim boundary: pooled sound-event recognition performance is not asthma diagnostic accuracy or exacerbation prediction.
+
+### Schema and software data contracts
+
+- schemas/longitudinal-observation-v1.1.0.schema.json adds separate spirometry, oscillometry, FeNO, pulse-oximetry and respiratory-audio-annotation event types.
+- Synthetic Draft 2020-12 validation was run locally on 2026-12-23: schema meta-validation passed, all five modality fixtures passed, and five deliberately mismatched event/payload combinations were rejected.
+- The v1.0.0 schema remains unchanged; do not silently migrate historical records.
