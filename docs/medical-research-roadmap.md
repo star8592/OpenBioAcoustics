@@ -226,3 +226,6 @@ Scientific validity outranks feature count, demo polish, model novelty and shipp
 - Added three distinct prediction/safety tasks: environmental heads-up, personalized risk-state research, and immediate emergency safety routing.
 - Corrected public example: available reporting attributes Barbie Hsu's death to influenza-associated pneumonia; it does not establish asthma as the cause.
 - Next engineering gate: versioned trigger/exposure schemas, unified timeline, episode adjudication and descriptive within-person lag analysis before any predictive model.
+- Added `schemas/asthma-context-event-v1.0.0.schema.json` to capture infection, sensitization-related exposure, pollen, mold, weather, exertion, sleep/night symptoms, adherence, pollution and routine context with provenance and certainty.
+- Added `src/triggers/lag-window.cjs` for uncertainty-aware descriptive exposure-to-outcome lag overlap. It reports temporal compatibility only, not causal attribution, probability or a warning.
+- Added schema and lag-window contract tests. Next step is to connect these events to a reviewed episode timeline and build minimum-sample-gated within-person comparisons.
