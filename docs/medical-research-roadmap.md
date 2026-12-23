@@ -239,3 +239,11 @@ Scientific validity outranks feature count, demo polish, model novelty and shipp
 - The default minimum of five pairs and three discordant pairs is an engineering guard against ultra-sparse output, not a clinically or statistically validated sufficiency threshold. Results remain exploratory and must not be described as causation or individual attack probability.
 - Added browser page and matched-window test coverage. Next: clinician-reviewed episode phase annotation, import/validation against the JSON schema, then a retrospective data review workflow.
 - Trigger timeline supports separate pseudonymous profile IDs and filters events per profile to avoid mixing household members; real names are not requested.
+
+ 
+### Research sprint 12 — retrospective episode context review
+- Added a shared episode review function that anchors on clinician-adjudicated exacerbation or separately labeled participant/caregiver-reported symptom worsening.
+- Each anchor is reviewed against the prior 14 days and following 7 days, with the event's own clock uncertainty preserved. Events whose uncertainty intervals overlap are explicitly separated rather than forced into before/after order.
+- The patient-facing trigger diary now displays the review per pseudonymous household profile. It does not assign trigger causality or compute risk.
+- Acute care, oral corticosteroid and hospitalization events remain distinct event types and are not silently treated as equivalent exacerbation diagnoses.
+- Next: episode adjudication workflow and a provenance-aware import/validation path; environmental feeds must carry location precision, source, timestamp and missingness metadata before being used.
