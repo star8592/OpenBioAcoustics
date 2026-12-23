@@ -157,3 +157,10 @@ Scientific validity outranks feature count, demo polish, model novelty and shipp
 3. Event annotations are distinct from disease labels and clinical diagnoses.
 4. Missingness, poor signal and capture-policy silence are explicit quality states.
 5. Every proposed derived metric has a falsifiable hypothesis, reference method and uncertainty statement.
+## Research sprint 2 — early-signal evidence and prospective validation (added 2026-12-23)
+
+- Synthesize small-airway dysfunction, respiratory acoustics, voice biomarkers, diary variability and digital markers in `docs/exacerbation-early-signal-research.md`.
+- Separate current-state estimation, personal change detection, prognostic prediction and clinical utility; evidence at one layer does not prove the next.
+- Prioritize within-person repeatability, device/task effects, data completeness and baseline stability before classifier development.
+- Any prognostic work requires a pre-specified clinical endpoint and horizon, independent adjudication, patient-disjoint and temporal validation, external device/site validation, calibration and false-alert burden reporting.
+- Adult and pediatric cohorts must be developed and validated separately.
