@@ -7,6 +7,7 @@ import android.app.PendingIntent
 import android.app.Service
 import android.content.Intent
 import android.content.pm.ServiceInfo
+import android.graphics.drawable.Icon
 import android.media.AudioFormat
 import android.media.AudioRecord
 import android.media.MediaRecorder
@@ -146,6 +147,7 @@ class AudioCaptureService : Service() {
             recorder = null
             runCatching { writer?.close() }
             writer = null
+            worker = null
             publishState(terminalState)
             stopForeground(STOP_FOREGROUND_REMOVE)
             stopSelf()
@@ -204,7 +206,7 @@ class AudioCaptureService : Service() {
             .setContentTitle("OpenBioAcoustics")
             .setContentText(text)
             .setContentIntent(openPendingIntent)
-            .addAction(Notification.Action.Builder(android.R.drawable.ic_media_pause, "停止录音", stopPendingIntent).build())
+            .addAction(Notification.Action.Builder(Icon.createWithResource(this, android.R.drawable.ic_media_pause), "停止录音", stopPendingIntent).build())
             .setOngoing(running)
             .build()
     }
