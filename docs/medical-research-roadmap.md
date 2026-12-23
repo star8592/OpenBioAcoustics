@@ -164,3 +164,8 @@ Scientific validity outranks feature count, demo polish, model novelty and shipp
 - Prioritize within-person repeatability, device/task effects, data completeness and baseline stability before classifier development.
 - Any prognostic work requires a pre-specified clinical endpoint and horizon, independent adjudication, patient-disjoint and temporal validation, external device/site validation, calibration and false-alert burden reporting.
 - Adult and pediatric cohorts must be developed and validated separately.
+### Research sprint 3 — repeatability before prediction
+- Draft protocol: `docs/home-respiratory-observation-protocol-draft.md` separates quiet breathing, prompted cough, voice, symptom, PEF and context observations.
+- First validate technical and within-person repeatability, device/room/task effects and natural day-to-day variability.
+- Baselines are modality/task-specific and provisional until sufficient valid observations and confounder handling are demonstrated.
+- No pediatric data collection or live alert without applicable ethics, guardian permission/child assent, clinician oversight and safety governance.
