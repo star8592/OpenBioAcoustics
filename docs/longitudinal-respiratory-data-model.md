@@ -54,3 +54,18 @@ This model is for research and personal recordkeeping, not an asthma diagnosis, 
 5. Add derived longitudinal summaries only after reference baselines, missing-data handling and prospective validation are specified.
 
 No patient data should be committed to Git or included in CI artifacts. CI fixtures must be synthetic.
+
+## Schema evolution: v1.1.0
+
+The original `schemas/longitudinal-observation.schema.json` remains the v1.0.0 contract for existing records. New modality support is introduced additively in `schemas/longitudinal-observation-v1.1.0.schema.json`; do not reinterpret old records or silently rewrite their version.
+
+New event types:
+- `spirometry_measurement`: FEV1, FVC, FEV1/FVC, maneuver quality and reference-equation provenance.
+- `oscillometry_measurement`: frequency-indexed resistance/reactance, replicate count, device and quality status.
+- `feno_measurement`: ppb value, maneuver quality and device.
+- `pulse_oximetry_measurement`: SpO2 estimate, signal quality and optional pulse/device context.
+- `respiratory_audio_annotation`: time-bounded acoustic events with ontology version, annotator role and adjudication status.
+
+These are observations, not disease diagnoses. A pulse-oximeter reading is not an airflow measure; FeNO is not a universal asthma severity score; respiratory audio annotations are not asthma labels. Derived clinical interpretation remains outside the schema.
+
+The v1.1.0 schema contract test is `web/tests/longitudinal-schema-v1_1.test.cjs`. It checks structural contracts using synthetic schema data only. Full JSON Schema validation against a standards-compliant validator remains a separate CI requirement before production ingestion.
