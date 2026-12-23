@@ -19,6 +19,8 @@ assert.doesNotMatch(manifest,/android\.permission\.INTERNET/);
 assert.match(activity,/startForegroundService\(intent\)/);
 assert.match(activity,/requestPermissions\(permissions, REQUEST_CAPTURE\)/);
 assert.match(service,/AudioRecord\(/);
+assert.match(service,/intArrayOf\(48_000, 44_100, 16_000\)/);
+assert.match(service,/recording:\$selectedRate/);
 assert.match(service,/AudioFormat\.ENCODING_PCM_16BIT/);
 assert.match(service,/Build\.VERSION\.SDK_INT >= Build\.VERSION_CODES\.R/);
 assert.match(writer,/AES\/GCM\/NoPadding/);
