@@ -35,6 +35,7 @@ function finiteFeature(event, featureKey, unit, value, modality, protocolVersion
 
 function extractNumericResearchFeatures(event, options = {}) {
   if (!event || typeof event !== 'object') throw new TypeError('event is required');
+  if (event.schema_version !== '1.1.0') throw new TypeError('event.schema_version must be 1.1.0');
   const eventId = requireString(event.event_id, 'event.event_id');
   requireString(event.subject_pseudonym, 'event.subject_pseudonym');
   const observedAt = requireTimestamp(event.observed_at);
@@ -72,6 +73,10 @@ function extractNumericResearchFeatures(event, options = {}) {
     if (!Array.isArray(payload.measurements)) throw new TypeError('payload.measurements must be an array');
     const signature = [device, payload.device_software_version || 'unspecified'].join('|');
     const acceptable = payload.quality_status === 'acceptable';
+    const frequencies = payload.measurements.filter(item => item && typeof item.frequency_hz === 'number').map(item => item.frequency_hz);
+    if (new Set(frequencies).size !== frequencies.length) {
+      return { status: 'duplicate_frequency_bin', source_event_id: eventId, feature_count: 0, features: [] };
+    }
     for (const item of payload.measurements) {
       if (!item || typeof item !== 'object' || typeof item.frequency_hz !== 'number' || !Number.isFinite(item.frequency_hz)) continue;
       const frequency = String(item.frequency_hz);
