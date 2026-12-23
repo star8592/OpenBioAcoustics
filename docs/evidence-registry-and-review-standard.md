@@ -75,3 +75,25 @@ Each source record must include:
 5. Consumer phone microphones may be suitable for selected research endpoints only after device-specific characterization and repeatability testing.
 
 Each hypothesis requires an explicit study design and falsification criteria before being used in product claims.
+
+### New 2026 respiratory acoustics evidence (reviewed 2026-12-23)
+
+- **Kim et al. (18 Nov 2026), Acquisition and demographic factors shape pathology-related variability in respiratory sound analysis.** Frontiers in Physiology. DOI: https://doi.org/10.3389/fphys.2026.1969577
+  - Primary research across ICBHI, SPRSound, SNUBH and SMART datasets.
+  - Reports substantial demographic/acquisition-related variability; recording device remained strongly associated with Fbank-mean features after adjustment (partial eta-squared 0.6764; 95% participant-bootstrap interval 0.5393–0.7825).
+  - Implication: device/site/population holdouts and acquisition metadata are mandatory. Domain adaptation may help but does not replace external validation.
+  - Claim boundary: this is respiratory sound classification research, not proof of asthma exacerbation prediction or clinical utility.
+- **SMART-Ped pediatric smartphone respiratory sound dataset.** Scientific Data, 2026. DOI: https://doi.org/10.1038/s41597-026-08805-9; dataset DOI: https://doi.org/10.5281/zenodo.22676591
+  - Reported 1,500 recordings from 209 participants aged 0–17, four recording locations and 15 smartphone models; catalog lists CC BY 4.0.
+  - Implication: high-priority pediatric smartphone acquisition candidate for metadata and split audit.
+  - Claim boundary: wheeze/crackle annotation is not asthma diagnosis, control or exacerbation-risk ground truth. Verify the exact dataset version and license before use.
+- **Seidaliyeva et al. (4 Aug 2026), AI-Based Respiratory Sound Analysis: A Scoping Review of Digital Auscultation Technologies, Public Datasets, Signal Processing, and Deep Learning Methods.** Technologies 2026, 14(8), 486. DOI: https://doi.org/10.3390/technologies14080486
+  - Maps 89 reports and emphasizes dataset, acquisition, annotation, validation and deployment heterogeneity.
+  - Claim boundary: scoping review; evidence mapping does not establish clinical effectiveness.
+- **2026 review: Multimodal wearable sensor fusion and explainable edge AI for early detection of asthma exacerbations.** https://www.sciencedirect.com/science/article/pii/S1386505626006118
+  - The abstract reports only 11 records, including three empirical asthma studies, one protocol, four supporting technical studies and three reviews.
+  - Claim boundary: feasibility evidence; the reviewed literature does not establish clinical validity of a wrist-PPG/chest-kinematics/acoustic system for predicting future exacerbations.
+
+### Dataset records
+
+See `docs/respiratory-dataset-catalog.md` for candidate dataset intake and audit status. No dataset is approved for model training until license, consent/provenance, participant-level split, label and representativeness checks are completed.
