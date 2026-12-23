@@ -15,7 +15,7 @@ Before any participant recording:
 - Store legal identity, contact details, consent documents and signatures in a separate protected consent register. Research manifests contain only an opaque consent_reference and pseudonymous identifiers.
 - Document withdrawal, deletion, retention, access, backup and incident-response procedures before enrollment. Define what can be deleted from active systems and what must be retained under approved research-record obligations.
 
-No recording may enter the research dataset until its consent reference is verified against the protected register and the intended use is within the approved scopes.
+No recording may enter the research dataset until its consent reference and every requested use scope are checked against the protected register by an authorized reviewer. The manifest must record consent_verification.status=verified, a reviewer pseudonym and UTC verification time. This is an audit assertion, not a substitute for the protected consent register.
 
 ## 3. Standard recording procedure
 
