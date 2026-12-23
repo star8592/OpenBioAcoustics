@@ -32,7 +32,7 @@ test('returns insufficient baseline instead of fabricating a personal reference'
 
 test('computes robust descriptive comparison and keeps current out of baseline', () => {
   const result = analyzeWithinPersonReference({
-    baselineObservations: [row(0, 10), row(1, 11), row(2, 9), row(3, 10), row(4, 10)],
+    baselineObservations: [row(0, 8), row(1, 9), row(2, 10), row(3, 11), row(4, 12)],
     currentObservation: row(6, 16, { event_id: 'current' }),
     config
   });
