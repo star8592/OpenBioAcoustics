@@ -27,3 +27,10 @@ test('trigger diary does not perform network uploads or request precise location
 test('context event schema includes outcome and recovery milestones',()=>{
  for(const value of ['symptom_worsening','clinician_adjudicated_exacerbation','emergency_department_visit','hospitalization','recovery_milestone','peak_flow_measurement']) assert.ok(schema.properties.event_type.enum.includes(value),value);
 });
+
+test('trigger page loads retrospective episode review from the shared browser module',()=>{
+ assert.match(page,/<script src="\/episode-review\.js"><\/script>/);
+ assert.match(page,/id="episodeReviews"/);
+ assert.match(page,/发作前14天/);
+ assert.match(page,/发作后7天/);
+});
