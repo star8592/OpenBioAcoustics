@@ -3,6 +3,7 @@ package org.openbioacoustics.mobile
 import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
+import android.app.PendingIntent
 import android.app.Service
 import android.content.Intent
 import android.content.pm.ServiceInfo
@@ -23,6 +24,9 @@ class AudioCaptureService : Service() {
         const val EXTRA_STATE = "state"
         private const val CHANNEL_ID = "oba_audio_capture"
         private const val NOTIFICATION_ID = 4101
+        private const val PREFS = "capture_state"
+        private const val KEY_STATE = "state"
+        private const val KEY_STATE_TIME = "state_time_ms"
         private val SAMPLE_RATES = intArrayOf(48_000, 44_100, 16_000)
     }
 
@@ -115,10 +119,16 @@ class AudioCaptureService : Service() {
             localRecorder.startRecording()
             publishState("recording:$selectedRate")
             val samples = ShortArray(bufferBytes / 2)
+            var lastHeartbeat = System.currentTimeMillis()
             while (running) {
                 val count = localRecorder.read(samples, 0, samples.size, AudioRecord.READ_BLOCKING)
                 if (count > 0) {
                     writer?.write(samples, 0, count)
+                    val now = System.currentTimeMillis()
+                    if (now - lastHeartbeat >= 5_000) {
+                        persistState("recording:$selectedRate")
+                        lastHeartbeat = now
+                    }
                 } else if (count < 0) {
                     // AudioRecord.stop() may unblock READ_BLOCKING with a negative status.
                     // Treat it as an error only when capture was not intentionally stopped.
@@ -152,7 +162,15 @@ class AudioCaptureService : Service() {
         // The capture thread finalizes its current authenticated chunk and stops the service.
     }
 
+    private fun persistState(state: String) {
+        getSharedPreferences(PREFS, MODE_PRIVATE).edit()
+            .putString(KEY_STATE, state)
+            .putLong(KEY_STATE_TIME, System.currentTimeMillis())
+            .apply()
+    }
+
     private fun publishState(state: String) {
+        persistState(state)
         sendBroadcast(Intent(ACTION_STATE).setPackage(packageName).putExtra(EXTRA_STATE, state))
         val text = when {
             state.startsWith("recording:") -> "录音正在本机加密保存"
@@ -169,10 +187,24 @@ class AudioCaptureService : Service() {
         } else {
             @Suppress("DEPRECATION") Notification.Builder(this)
         }
+        val stopIntent = Intent(this, AudioCaptureService::class.java).setAction(ACTION_STOP)
+        val stopPendingIntent = PendingIntent.getService(
+            this, NOTIFICATION_ID, stopIntent,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+        val openIntent = packageManager.getLaunchIntentForPackage(packageName)
+        val openPendingIntent = openIntent?.let {
+            PendingIntent.getActivity(
+                this, NOTIFICATION_ID + 1, it,
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+            )
+        }
         return builder
             .setSmallIcon(android.R.drawable.ic_btn_speak_now)
             .setContentTitle("OpenBioAcoustics")
             .setContentText(text)
+            .setContentIntent(openPendingIntent)
+            .addAction(Notification.Action.Builder(android.R.drawable.ic_media_pause, "停止录音", stopPendingIntent).build())
             .setOngoing(running)
             .build()
     }
