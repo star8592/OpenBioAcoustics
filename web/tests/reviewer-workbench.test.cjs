@@ -13,3 +13,5 @@ const D=doc('ANN-D',[ev('inspiration',1,2)],'REC-OTHER');assert.equal(buildRepor
 assert.throws(()=>validateDoc({...A,schema_version:'9'},'bad.json'));
 assert.throws(()=>validateDoc(doc('ANN-X',[{...ev('inspiration',2,1)}]),'bad-event.json'));
 console.log('REVIEW_INTERVAL_IOU_PASS');console.log('REVIEW_ONE_TO_ONE_MATCH_PASS');console.log('REVIEW_CROSS_LABEL_CONFLICT_PASS');console.log('REVIEW_RECORDING_ISOLATION_PASS');console.log('REVIEW_SCHEMA_VALIDATION_PASS');
+
+const reviewerHtml=fs.readFileSync('web/reviewer.html','utf8');assert(reviewerHtml.includes('reviewer_pseudonym'));assert(reviewerHtml.includes('keep_a')&&reviewerHtml.includes('keep_b')&&reviewerHtml.includes('keep_both')&&reviewerHtml.includes('uncertain')&&reviewerHtml.includes('reject_both'));assert(reviewerHtml.includes('report.adjudications[index]'));console.log('REVIEW_ADJUDICATION_DECISION_FIELDS_PASS');
