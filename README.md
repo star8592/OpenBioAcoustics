@@ -59,3 +59,6 @@ The initial scientific focus is anatomy → biophysics → physiology → pathop
 - `src/timeline/temporal-alignment.cjs`: consumes explicit event and recording clock uncertainty; missing uncertainty is rejected.
 
 - `docs/asthma-trigger-susceptibility-time-framework-v1.0.md`: first-principles framework for personal trigger discovery, susceptibility, exposure interactions, lagged outcomes, night-time patterns, and safety boundaries.
+
+- `schemas/asthma-context-event-v1.0.0.schema.json`: versioned infection, pollen, weather, exertion, sleep, adherence and environmental-context event contract.
+- `src/triggers/lag-window.cjs`: uncertainty-aware descriptive overlap of exposure and outcome timing; does not infer causation or clinical risk.
