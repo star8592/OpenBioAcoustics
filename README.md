@@ -63,5 +63,5 @@ The initial scientific focus is anatomy → biophysics → physiology → pathop
 - `schemas/asthma-context-event-v1.0.0.schema.json`: versioned infection, pollen, weather, exertion, sleep, adherence and environmental-context event contract.
 - `src/triggers/lag-window.cjs`: uncertainty-aware descriptive overlap of exposure and outcome timing; does not infer causation or clinical risk.
 
-- `web/triggers.html`: local encrypted trigger, symptom, sleep, activity, medication-context and clinician-outcome timeline; separate ciphertext store, reuses the local vault key, no upload or location collection.
+- `web/triggers.html`: local encrypted multi-profile trigger, symptom, sleep, activity, medication-context and clinician-outcome timeline; separate ciphertext store, reuses the local vault key, no upload or location collection.
 - `src/triggers/n-of-1-matched-windows.cjs`: minimum-sample-gated, same-person matched exposed/unexposed window description; prohibits cross-person pooling and overlapping/reused windows.
