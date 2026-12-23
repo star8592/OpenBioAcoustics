@@ -43,3 +43,5 @@ SDK packages must be installed through Google's official SDK Manager after the S
 - Persistent capture-state heartbeat (5-second interval) lets the Activity distinguish an active session from a stale/interrupted one after recreation.
 - A visible notification action lets the user stop recording without reopening the Activity.
 - Interrupted `.partial` chunks are retained for forensic/recovery handling and are never represented as authenticated complete recordings.
+- `EncryptedChunkReader` authenticates the chunk header and AES-GCM tag before returning PCM bytes. It rejects truncated files and tampering.
+- Android instrumentation test writes synthetic PCM through Android Keystore, verifies byte-for-byte round-trip, then corrupts ciphertext and requires authentication failure. This test uses synthetic samples, not patient audio.
