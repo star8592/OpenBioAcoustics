@@ -58,7 +58,7 @@ class AudioCaptureService : Service() {
             return
         }
         val notification = buildNotification("正在准备本机录音")
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             startForeground(
                 NOTIFICATION_ID,
                 notification,
@@ -76,6 +76,7 @@ class AudioCaptureService : Service() {
 
     private fun captureLoop() {
         var localRecorder: AudioRecord? = null
+        var terminalState = "stopped"
         try {
             val minBytes = AudioRecord.getMinBufferSize(
                 SAMPLE_RATE,
@@ -112,7 +113,7 @@ class AudioCaptureService : Service() {
             recorder = null
             runCatching { writer?.close() }
             writer = null
-            publishState("stopped")
+            publishState(terminalState)
             stopForeground(STOP_FOREGROUND_REMOVE)
             stopSelf()
         }
@@ -121,6 +122,10 @@ class AudioCaptureService : Service() {
     private fun stopCapture() {
         running = false
         runCatching { recorder?.stop() }
+        if (worker == null) {
+            stopForeground(STOP_FOREGROUND_REMOVE)
+            stopSelf()
+        }
         // The capture thread finalizes its current authenticated chunk and stops the service.
     }
 
