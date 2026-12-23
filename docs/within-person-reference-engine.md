@@ -8,7 +8,7 @@
 
 Provide a deterministic, auditable comparison between a new numeric feature observation and a prior within-person reference set. This is not an asthma score, anomaly alarm, diagnosis, exacerbation prediction or treatment recommendation.
 
-Implementation: `src/baseline/within-person-reference.cjs`.
+Implementation: `src/baseline/within-person-reference.cjs`. The schema adapter is `src/baseline/observation-adapter.cjs` and accepts only validated v1.1.0 event records.
 
 ## Input contract
 
@@ -82,3 +82,14 @@ These tests establish software behavior only. They do not validate the feature c
 3. Independent test vectors checked against a second implementation (e.g. Python/R).
 4. Repeatability and minimal detectable change estimated from appropriate measurement studies.
 5. Prospective study of within-person variability before any threshold is considered.
+
+## Schema-to-feature adapter
+
+The adapter currently exposes only explicit numeric research features from:
+- Spirometry: FEV1 (L), FVC (L), FEV1/FVC ratio; only acceptable maneuvers are baseline-eligible. Reference equation/version and bronchodilator context are retained in the context signature.
+- FeNO: value (ppb); only acceptable maneuvers are baseline-eligible.
+- Oscillometry: resistance/reactance at each explicitly reported frequency; only acceptable quality is baseline-eligible.
+
+Questionable/unacceptable measurements remain visible as `needs_review`; they are not silently discarded or treated as accepted. Missing numeric values do not become zero. Duplicate oscillometry frequency bins are rejected rather than averaged without a declared replicate protocol.
+
+Pulse oximetry, symptom reports and acoustic annotation labels are intentionally not converted into asthma numeric features by this adapter. They require separate measurement semantics and must not be treated as interchangeable signals.
