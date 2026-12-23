@@ -5,6 +5,7 @@ const { extractNumericResearchFeatures } = require('../../src/baseline/observati
 
 const options = { protocolVersion: 'pulmonary-function-v1', referenceContext: 'age-height-context-v1' };
 const base = {
+  schema_version: '1.1.0',
   event_id: 'evt-1',
   subject_pseudonym: 'study-subject-1',
   observed_at: '2026-12-20T09:30:00+08:00'
@@ -99,4 +100,26 @@ test('does not fabricate values when numeric payload fields are absent', () => {
   }, options);
   assert.equal(result.status, 'no_numeric_features');
   assert.equal(result.feature_count, 0);
+});
+
+test('rejects duplicate oscillometry frequency bins rather than creating colliding features', () => {
+  const result = extractNumericResearchFeatures({
+    ...base, event_type: 'oscillometry_measurement',
+    payload: {
+      device_model: 'osc-a', quality_status: 'acceptable',
+      measurements: [
+        { frequency_hz: 5, resistance_kpa_l_s: 4.1, reactance_kpa_l_s: -0.8 },
+        { frequency_hz: 5, resistance_kpa_l_s: 4.0, reactance_kpa_l_s: -0.7 }
+      ]
+    }
+  }, options);
+  assert.equal(result.status, 'duplicate_frequency_bin');
+  assert.equal(result.features.length, 0);
+});
+
+test('rejects unsupported schema versions rather than guessing field semantics', () => {
+  assert.throws(() => extractNumericResearchFeatures({
+    ...base, schema_version: '1.0.0', event_type: 'feno_measurement',
+    payload: { value_ppb: 18, maneuver_quality: 'acceptable', device_model: 'feno-a' }
+  }, options), /schema_version must be 1.1.0/);
 });
