@@ -14,6 +14,7 @@ Implementation: `src/baseline/within-person-reference.cjs`.
 
 Each observation must include:
 - `event_id`: unique event identifier;
+- `subject_pseudonym`: study-scoped participant pseudonym; cross-participant pooling is prohibited;
 - `feature_key`: stable feature definition;
 - `unit`: explicit unit, never inferred;
 - `modality`: source modality;
@@ -24,7 +25,7 @@ Each observation must include:
 - `quality_status`: only `accepted` observations are eligible;
 - `value`: finite numeric feature value.
 
-The reference set and current observation must match on feature, unit, modality, protocol, device and reference context. A changed phone, microphone route, task, feature version or growth-context version is not silently pooled.
+The reference set and current observation must match on participant pseudonym, feature, unit, modality, protocol, device and reference context. A changed phone, microphone route, task, feature version or growth-context version is not silently pooled.
 
 ## Configuration
 
