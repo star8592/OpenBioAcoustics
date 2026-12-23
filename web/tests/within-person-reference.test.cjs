@@ -7,6 +7,7 @@ const config = { minValidObservations: 5, minSpanDays: 4 };
 function row(i, value, overrides = {}) {
   return {
     event_id: 'e' + i,
+    subject_pseudonym: 'subject-a',
     feature_key: 'cough_rate',
     unit: 'events/min',
     modality: 'audio_derived',
@@ -130,4 +131,13 @@ test('requires explicit unit and protocol context', () => {
     currentObservation: row(6, 12, { event_id: 'current' }),
     config
   }), /unit is required/);
+});
+
+test('never pools observations across different participants', () => {
+  const result = analyzeWithinPersonReference({
+    baselineObservations: [row(0, 10), row(1, 11), row(2, 9), row(3, 10), row(4, 10, { subject_pseudonym: 'subject-b' })],
+    currentObservation: row(6, 12, { event_id: 'current' }),
+    config
+  });
+  assert.equal(result.status, 'incomparable_context');
 });
