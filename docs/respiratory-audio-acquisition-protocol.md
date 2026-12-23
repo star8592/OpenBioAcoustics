@@ -118,3 +118,7 @@ Arguments are sample rate (Hz), frame length (ms) and hop length (ms). The outpu
 ## 11. Independent numerical reference check
 
 `scripts/verify-acoustic-reference.py` is a standard-library-only direct-DFT reference implementation. It generates deterministic float32 multi-tone PCM, runs the Rust CLI, and compares selected frames for RMS, zero-crossing rate, spectral centroid, spectral flatness and broad-band energy fractions. It is an implementation-consistency check on synthetic signals, not a physiological or clinical validation. It runs in Research CI.
+
+## 12. Event-time uncertainty contract
+
+Longitudinal event schema v1.2.0 adds optional top-level `time_uncertainty_ms`, a non-negative bound around `observed_at`. `recorded_at` remains the data-entry timestamp and must not be substituted for event occurrence time. Temporal association requires explicit uncertainty for both the event clock and recording clock. If uncertainty is unknown, leave it unknown and do not run a forced alignment. Schema v1.1.0 remains available and unchanged.
