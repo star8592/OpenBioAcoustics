@@ -22,6 +22,7 @@ function parseObservation(o) {
   if (!o || typeof o !== 'object') throw new TypeError('Observation must be an object');
   if (typeof o.event_id !== 'string' || !o.event_id) throw new TypeError('event_id is required');
   if (typeof o.feature_key !== 'string' || !o.feature_key) throw new TypeError('feature_key is required');
+  if (typeof o.unit !== 'string' || !o.unit) throw new TypeError('unit is required');
   if (typeof o.modality !== 'string' || !o.modality) throw new TypeError('modality is required');
   if (typeof o.protocol_version !== 'string' || !o.protocol_version) throw new TypeError('protocol_version is required');
   if (typeof o.device_signature !== 'string' || !o.device_signature) throw new TypeError('device_signature is required');
@@ -32,7 +33,7 @@ function parseObservation(o) {
 }
 
 function signature(o) {
-  return [o.feature_key, o.modality, o.protocol_version, o.device_signature, o.reference_context].join('\u001f');
+  return [o.feature_key, o.unit, o.modality, o.protocol_version, o.device_signature, o.reference_context].join('\u001f');
 }
 
 function theilSenSlopePerDay(rows) {
@@ -70,7 +71,7 @@ function analyzeWithinPersonReference({ baselineObservations, currentObservation
     }
   }
 
-  const valid = parsed.filter(row => row.quality_status === 'accepted' &&
+  if (current.quality_status !== 'accepted' || !Number.isFinite(current.value) || typeof current.value !== 'number') {\n    return { status: 'current_observation_unusable', reason: 'Current observation failed quality or numeric-value requirements; no comparison was calculated.' };\n  }\n\n  const valid = parsed.filter(row => row.quality_status === 'accepted' &&
     Number.isFinite(row.value) && typeof row.value === 'number');
   const rejectedCount = parsed.length - valid.length;
   valid.sort((a, b) => a._time - b._time);
@@ -97,8 +98,8 @@ function analyzeWithinPersonReference({ baselineObservations, currentObservation
   const robustScore = scale === null ? null : delta / scale;
 
   return {
-    status: current.quality_status === 'accepted' && Number.isFinite(current.value) ? 'reference_comparison_available' : 'current_observation_unusable',
-    feature_key: current.feature_key,
+    status: 'reference_comparison_available',
+    feature_key: current.feature_key,\n    unit: current.unit,
     modality: current.modality,
     protocol_version: current.protocol_version,
     device_signature: current.device_signature,
