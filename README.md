@@ -17,6 +17,7 @@ Researchers, clinicians, engineers and patient advocates are welcome. See docs/r
 
 The local-first research UI currently includes:
 - `web/registry.html`: consent-scope-gated pseudonymized recording manifest builder (metadata only; no audio upload).
+- `web/manifest.webmanifest` and `web/sw.js`: installable PWA shell with a strict static-page cache allowlist; no recordings, diary records or arbitrary URLs are cached.
 - `web/annotator.html`: local audio waveform and event annotation.
 - `web/reviewer.html`: pairwise annotation comparison and human adjudication.
 - `docs/respiratory-recording-collection-protocol.md`: standardized collection and privacy protocol.
