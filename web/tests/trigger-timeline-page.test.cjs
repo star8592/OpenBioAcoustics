@@ -16,6 +16,9 @@ test('trigger diary uses the existing local vault and a separate encrypted conte
  assert.match(page,/AES-GCM/);
  assert.match(page,/PBKDF2/);
  assert.match(page,/LOCAL_SELF_TRACKING_ONLY/);
+ assert.match(page,/id="profile"/);
+ assert.ok(page.includes("subject_pseudonym:$('profile').value.trim()"));
+ assert.ok(page.includes("ev.subject_pseudonym===currentProfile"));
 });
 test('trigger diary does not perform network uploads or request precise location',()=>{
  assert.doesNotMatch(page,/(fetch\s*\(|XMLHttpRequest|sendBeacon|navigator\.geolocation)/);
