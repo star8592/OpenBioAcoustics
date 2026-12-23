@@ -33,3 +33,10 @@ SDK packages must be installed through Google's official SDK Manager after the S
 - Verify encrypted chunk decryption, GCM tag rejection after tampering, chunk recovery after forced termination and actual audio sample format.
 - Test microphone source, device processing, gain, clipping and frequency response per device. `AudioRecord` does not guarantee 48 kHz on every device; actual negotiated rate is stored in each encrypted chunk header.
 - No clinical interpretation, diagnostic claim, emergency prediction or treatment recommendation.
+
+## Official platform references
+
+- [AudioRecord API](https://developer.android.com/reference/android/media/AudioRecord): PCM buffer reads, sample-rate and channel constraints.
+- [Microphone foreground service type](https://developer.android.com/develop/background-work/services/fgs/service-types#microphone): microphone FGS declaration and runtime prerequisites.
+- [Foreground-service background-start restrictions](https://developer.android.com/develop/background-work/services/fgs/restrictions-bg-start): Android 12+ and Android 14+ restrictions; capture must be initiated while the Activity is visible.
+- [Android Gradle Plugin compatibility](https://developer.android.com/build/releases/about-agp): pinned AGP/Gradle/JDK compatibility matrix.
