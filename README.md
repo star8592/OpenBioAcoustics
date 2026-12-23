@@ -42,5 +42,6 @@ The product roadmap is derived from respiratory medicine and measurement science
 - `docs/measurement-modality-specifications.md`: measurands, required metadata, quality gates and limits for audio, spirometry, PEF, oscillometry, FeNO, SpO2 and symptom/context data.
 - `schemas/longitudinal-observation-v1.1.0.schema.json`: additive event schema for spirometry, oscillometry, FeNO, pulse oximetry and adjudicated respiratory-sound annotations; v1.0.0 remains intact.
 - `docs/exacerbation-early-signal-research.md`: evidence synthesis and falsifiable research plan for small-airway, acoustic, voice and longitudinal early-signal candidates.
+- `docs/home-respiratory-observation-protocol-draft.md`: task-specific home capture protocol, repeatability gates, baseline eligibility and pediatric safeguards (draft; requires clinical/ethics review).
 
 The initial scientific focus is anatomy → biophysics → physiology → pathophysiology → observable signals → measurement validity → longitudinal research. Clinical claims remain out of scope until independently validated.
