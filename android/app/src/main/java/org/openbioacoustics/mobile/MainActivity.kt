@@ -48,6 +48,40 @@ class MainActivity : Activity() {
         status.text = "研究原型。录音仅在用户主动操作后开始，保存在本机加密目录，不会上传。"
     }
 
+    override fun onResume() {
+        super.onResume()
+        restoreCaptureState()
+    }
+
+    private fun restoreCaptureState() {
+        val prefs = getSharedPreferences("capture_state", MODE_PRIVATE)
+        val state = prefs.getString("state", "idle") ?: "idle"
+        val stateTime = prefs.getLong("state_time_ms", 0L)
+        val fresh = System.currentTimeMillis() - stateTime <= 15_000L
+        when {
+            state.startsWith("recording:") && fresh -> {
+                status.text = "录音中：PCM ${state.substringAfter(":")} Hz / 16-bit / 单声道\n可通过应用或持续通知停止录音。"
+                startButton.isEnabled = false
+                stopButton.isEnabled = true
+            }
+            state.startsWith("recording:") -> {
+                status.text = "检测到上次录音可能异常中断。未完成分段已保留，不能作为有效录音；请先检查文件，再开始新录音。"
+                startButton.isEnabled = true
+                stopButton.isEnabled = false
+            }
+            state.startsWith("error:") -> {
+                status.text = "上次录音异常：$state"
+                startButton.isEnabled = true
+                stopButton.isEnabled = false
+            }
+            else -> {
+                if (state == "stopped") status.text = "录音已停止。已完成的加密分段保存在本机。"
+                startButton.isEnabled = true
+                stopButton.isEnabled = false
+            }
+        }
+    }
+
     private fun buildScreen() {
         val layout = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
