@@ -193,3 +193,8 @@ Scientific validity outranks feature count, demo polish, model novelty and shipp
 - These are signal descriptors, not wheeze/crackle detectors or asthma biomarkers. No clinical labels or alert thresholds are emitted.
 - Added `docs/respiratory-audio-acquisition-protocol.md` to separate breathing, speech and naturally occurring cough tasks; record device/microphone/audio-processing metadata; and define quality, annotation, privacy and pediatric safeguards.
 - Next gates: compare fixed test vectors with an independent Python/R implementation, calibrate device paths, establish test-retest reliability, and quantify inter-rater annotation agreement before any physiological association study.
+### Research sprint 7 — independent numerical verification
+- Added a pure-Python direct-DFT reference implementation with no third-party Python dependencies.
+- Cross-checks Rust frame outputs on deterministic float32 multi-tone signals: RMS, zero-crossing rate, spectral centroid, spectral flatness and band-energy fractions.
+- Five time-separated frames are compared with explicit numeric tolerances.
+- Added this reference check as a required Research CI step; passing establishes numerical implementation agreement on the selected synthetic fixtures only, not clinical validity.
