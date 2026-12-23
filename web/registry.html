@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OpenBioAcoustics · 录音数据登记</title>
+<style>
+:root{--ink:#173344;--muted:#5c7180;--line:#d8e3e9;--bg:#f2f6f8;--accent:#087e8b}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,sans-serif}main{max-width:980px;margin:auto;padding:22px}h1{font-size:25px;margin:0}h2{font-size:18px;margin:0 0 12px}p{color:var(--muted)}section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.field label{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}input,select,button{font:inherit;border:1px solid #bdcbd3;border-radius:8px;padding:9px;background:white;color:var(--ink);max-width:100%;width:100%}button{width:auto;cursor:pointer}.primary{background:var(--accent);color:white;border-color:var(--accent)}.check{display:flex;gap:8px;align-items:flex-start;margin:7px 0}.check input{width:auto;margin-top:5px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.notice{background:#fff7e6;border:1px solid #f0d89b;padding:12px;border-radius:8px;color:#6a4a0a}#status{min-height:24px;color:var(--accent)}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f5f8f9;padding:12px;border-radius:8px;max-height:280px;overflow:auto}.hidden{display:none}@media(max-width:700px){main{padding:12px}.grid{grid-template-columns:1fr 1fr}section{padding:14px}}
+</style></head><body><main>
+<header><h1>呼吸录音数据登记</h1><p>创建去标识化研究录音元数据清单 · 不上传录音 · 不收集直接身份信息</p></header>
+<div class="notice">本工具只生成元数据 JSON，不保存或上传音频。只有在伦理/机构审批已覆盖当前采集和用途、且已在独立受控同意登记册核验后，才可登记参与者数据。不要输入姓名、生日、电话、地址、病历号、设备序列号或 IMEI。儿童参与必须遵循适用的监护人许可与儿童适龄同意流程。</div>
+<form id="manifest">
+<section><h2>1. 研究记录与授权</h2><div class="grid">
+<div class="field"><label for="recording">录音匿名编号 *</label><input id="recording" required pattern="[A-Za-z0-9_-]+" maxlength="128" placeholder="REC-0001"></div>
+<div class="field"><label for="subject">研究对象匿名编号 *</label><input id="subject" required pattern="[A-Za-z0-9_-]+" maxlength="128" placeholder="SUBJ-0001"></div>
+<div class="field"><label for="consentRef">受控同意登记册引用编号 *</label><input id="consentRef" required pattern="[A-Za-z0-9_-]+" maxlength="128" placeholder="CONSENT-REF-0001"></div>
+<div class="field"><label for="protocol">研究方案版本 *</label><input id="protocol" required value="1.0.0" maxlength="64"></div>
+<div class="field"><label for="recordedAt">采集时间（UTC） *</label><input id="recordedAt" required type="datetime-local"></div>
+<div class="field"><label for="duration">录音时长（秒） *</label><input id="duration" required type="number" min="0.01" max="3600" step="0.01"></div>
+</div><h3>授权用途范围 *</h3>
+<div class="grid">
+<label class="check"><input type="checkbox" name="scope" value="audio_collection">录音采集</label>
+<label class="check"><input type="checkbox" name="scope" value="health_diary">健康日记</label>
+<label class="check"><input type="checkbox" name="scope" value="research_analysis">科研分析</label>
+<label class="check"><input type="checkbox" name="scope" value="model_training">模型训练</label>
+<label class="check"><input type="checkbox" name="scope" value="controlled_research_sharing">受控科研共享</label>
+<label class="check"><input type="checkbox" name="scope" value="longitudinal_follow_up">长期随访</label>
+</div><div class="grid">
+<div class="field"><label for="verifier">授权核验员匿名编号 *</label><input id="verifier" required maxlength="128" placeholder="QC-01"></div>
+<div class="field"><label for="verifiedAt">授权核验时间（UTC） *</label><input id="verifiedAt" required type="datetime-local"></div>
+</div><label class="check"><input id="consentVerified" type="checkbox" required>我已在独立受控同意登记册核验此参与者的有效授权，并逐项确认所选用途在授权范围内。</label>
+</section>
+<section><h2>2. 音频技术参数</h2><div class="grid">
+<div class="field"><label for="rate">采样率（Hz） *</label><select id="rate"><option>8000</option><option>16000</option><option selected>44100</option><option>48000</option><option>96000</option><option>192000</option></select></div>
+<div class="field"><label for="channels">声道数 *</label><select id="channels"><option selected>1</option><option>2</option><option>4</option></select></div>
+<div class="field"><label for="encoding">编码格式 *</label><select id="encoding"><option value="pcm_s16le">PCM 16-bit</option><option value="pcm_s24le">PCM 24-bit</option><option value="pcm_f32le">PCM float32</option><option value="flac">FLAC</option><option value="opus">Opus</option><option value="unknown">未知</option></select></div>
+</div></section>
+<section><h2>3. 采集设备与麦克风位置</h2><div class="grid">
+<div class="field"><label for="device">设备匿名编号 *</label><input id="device" required pattern="[A-Za-z0-9_-]+" maxlength="128" placeholder="DEV-001"></div>
+<div class="field"><label for="deviceClass">设备类别 *</label><select id="deviceClass"><option value="smartphone">智能手机</option><option value="tablet">平板</option><option value="digital_recorder">数字录音设备</option><option value="medical_sensor">医疗传感器</option><option value="other">其他</option><option value="unknown">未知</option></select></div>
+<div class="field"><label for="model">厂商/型号（可选）</label><input id="model" maxlength="128" placeholder="仅型号，不填序列号"></div>
+<div class="field"><label for="position">麦克风位置 *</label><select id="position"><option value="sternum">胸骨</option><option value="trachea">气管</option><option value="mouth">口部</option><option value="neck">颈部</option><option value="chest_left">左胸</option><option value="chest_right">右胸</option><option value="ambient">环境</option><option value="other">其他</option><option value="unknown">未知</option></select></div>
+<div class="field"><label for="distance">麦克风距离（厘米，可选）</label><input id="distance" type="number" min="0" max="200" step="0.1"></div>
+<div class="field"><label for="orientation">设备方向 *</label><select id="orientation"><option value="fixed">固定</option><option value="handheld">手持</option><option value="wearable">穿戴</option><option value="unknown">未知</option></select></div>
+</div></section>
+<section><h2>4. 采集环境与状态</h2><div class="grid">
+<div class="field"><label for="posture">体位 *</label><select id="posture"><option value="sitting">坐位</option><option value="standing">站立</option><option value="supine">仰卧</option><option value="side_lying">侧卧</option><option value="walking">行走</option><option value="other">其他</option><option value="unknown">未知</option></select></div>
+<div class="field"><label for="activity">活动状态 *</label><select id="activity"><option value="rest">静息</option><option value="ordinary_activity">日常活动</option><option value="after_exercise">运动后</option><option value="sleep">睡眠</option><option value="speech">说话</option><option value="other">其他</option><option value="unknown">未知</option></select></div>
+<div class="field"><label for="environment">环境 *</label><select id="environment"><option value="quiet_indoor">安静室内</option><option value="noisy_indoor">嘈杂室内</option><option value="outdoor">室外</option><option value="clinical_room">临床房间</option><option value="unknown">未知</option></select></div>
+</div><h3>自述症状背景（可选）</h3><div class="grid">
+<label class="check"><input type="checkbox" name="symptom" value="none_reported">自述无症状</label>
+<label class="check"><input type="checkbox" name="symptom" value="cough">咳嗽</label>
+<label class="check"><input type="checkbox" name="symptom" value="wheeze_reported">自述喘鸣</label>
+<label class="check"><input type="checkbox" name="symptom" value="chest_tightness">胸闷</label>
+<label class="check"><input type="checkbox" name="symptom" value="breathlessness">呼吸困难</label>
+<label class="check"><input type="checkbox" name="symptom" value="upper_respiratory_symptoms">上呼吸道症状</label>
+<label class="check"><input type="checkbox" name="symptom" value="not_recorded">未记录</label>
+</div><p>症状标签仅表示参与者自述，不是诊断。不要为录音而诱发任何症状。</p></section>
+<section><h2>5. 质量审核</h2><div class="grid">
+<div class="field"><label for="quality">质量状态 *</label><select id="quality"><option value="pending">待审核</option><option value="accepted">通过</option><option value="rejected">拒绝</option><option value="needs_review">需要复核</option></select></div>
+<div class="field"><label for="reviewer">审核员匿名编号 *</label><input id="reviewer" required maxlength="128" placeholder="QC-02"></div>
+</div><p>质量审核只评价录音是否可用于研究，不评价参与者健康状况。</p></section>
+<div class="actions"><button class="primary" type="submit">生成研究录音清单 JSON</button><button type="reset" id="clear">清空表单</button></div><p id="status" role="status" aria-live="polite"></p><section id="preview" class="hidden"><h2>生成结果预览</h2><pre id="json"></pre><button type="button" id="download" class="primary">下载 JSON 清单</button></section>
+</form>
+<footer><p><a href="/annotator.html">人工标注工作台</a> · <a href="/reviewer.html">一致性与仲裁工作台</a> · <a href="/docs/respiratory-recording-collection-protocol.md">采集协议</a></p><p>OpenBioAcoustics · 研究原型，不用于诊断或治疗。严重呼吸困难时应立即寻求急救，不要为录音延误就医。</p></footer>
+</main><script>
+'use strict';
+const $=id=>document.getElementById(id);let manifest=null;
+const val=id=>$(id).value.trim();
+function utc(id){const v=val(id);return v?new Date(v).toISOString():null}
+function selected(name){return [...document.querySelectorAll('input[name="'+name+'"]:checked')].map(x=>x.value)}
+function show(s){$('status').textContent=s}
+$('manifest').addEventListener('submit',e=>{e.preventDefault();try{
+const scopes=selected('scope');if(!scopes.length)throw Error('必须选择至少一项授权用途。');
+if(!$('consentVerified').checked)throw Error('必须先完成独立受控同意登记册核验。');
+const symptoms=selected('symptom');if(symptoms.includes('none_reported')&&symptoms.length>1)throw Error('“自述无症状”不能与其他症状同时选择。');
+const duration=Number(val('duration')),distance=val('distance')===''?undefined:Number(val('distance'));if(!(duration>0&&duration<=3600))throw Error('录音时长必须大于0且不超过3600秒。');if(distance!==undefined&&(!Number.isFinite(distance)||distance<0||distance>200))throw Error('麦克风距离无效。');
+const recorded=utc('recordedAt'),verified=utc('verifiedAt');if(!recorded||!verified)throw Error('采集时间和授权核验时间均为必填。');
+manifest={schema_version:'1.0.0',recording_id:val('recording'),subject_pseudonym:val('subject'),consent_reference:val('consentRef'),consent_scopes:scopes,consent_verification:{status:'verified',verified_by_pseudonym:val('verifier'),verified_at_utc:verified},protocol_version:val('protocol'),recorded_at_utc:recorded,duration_s:duration,sample_rate_hz:Number(val('rate')),channels:Number(val('channels')),encoding:val('encoding'),device:{device_pseudonym:val('device'),device_class:val('deviceClass'),microphone_position:val('position'),orientation:val('orientation'),...(val('model')?{manufacturer_model:val('model')}:{}),...(distance!==undefined?{distance_cm:distance}:{})},capture_context:{posture:val('posture'),activity:val('activity'),environment:val('environment'),...(symptoms.length?{symptom_context:symptoms}:{})},quality_review:{status:val('quality'),reviewer_pseudonym:val('reviewer')}};
+if(!/^[A-Za-z0-9_-]+$/.test(manifest.recording_id)||!/^[A-Za-z0-9_-]+$/.test(manifest.subject_pseudonym)||!/^[A-Za-z0-9_-]+$/.test(manifest.consent_reference)||!/^[A-Za-z0-9_-]+$/.test(manifest.device.device_pseudonym))throw Error('匿名编号仅允许英文字母、数字、下划线和连字符。');
+$('json').textContent=JSON.stringify(manifest,null,2);$('preview').classList.remove('hidden');show('清单已生成。请在受控研究存储中保存；本页面未上传任何数据。');
+}catch(err){show('无法生成：'+err.message)}});
+$('download').onclick=()=>{if(!manifest)return;const blob=new Blob([JSON.stringify(manifest,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=manifest.recording_id+'-manifest.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+$('clear').onclick=()=>{manifest=null;$('preview').classList.add('hidden');$('json').textContent='';show('表单已清空。')};
+</script></body></html>
