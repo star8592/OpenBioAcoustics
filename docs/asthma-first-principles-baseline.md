@@ -135,3 +135,17 @@ Only after prospective external validation of a defined endpoint and prediction 
 - ERS. Guidelines on the diagnosis and treatment of chronic cough in adults and children: https://publications.ersnet.org/content/erj/55/1/1901136
 
 Review caveat: GINA documents are copyrighted. Link to the official documents and paraphrase findings; do not reproduce or redistribute the source PDFs. Verify whether ATS/ERS cough and FeNO guidance has been superseded before using it to define any clinical workflow.
+
+## 11. Pediatric diagnosis and interpretation boundary (GINA 2026)
+
+GINA 2026 treats asthma diagnosis in children aged 5 years and younger as particularly challenging and primarily clinical. Its framework requires a compatible pattern of recurrent acute wheezing episodes (or an episode plus interval asthma-like symptoms), no more likely alternative explanation, and a timely clinical response to asthma treatment, with periodic reassessment where the diagnosis remains provisional. Family history or allergic disease may strengthen suspicion but is neither required nor specific. These criteria are not to be converted into a smartphone audio classifier.
+
+For the software:
+- Record caregiver-reported symptoms as caregiver reports, not clinician-confirmed wheeze.
+- Keep a clinician-confirmed wheeze observation distinct from an acoustic model's wheeze label.
+- Preserve differential diagnoses and diagnostic uncertainty.
+- Do not infer asthma from wheeze audio, family history or an isolated symptom.
+- Do not treat no detected wheeze as evidence against asthma or as reassurance.
+- The app may help organize longitudinal observations for clinician review; it must not diagnose preschool asthma.
+
+Official source: GINA 2026 Strategy Report, section "Diagnosis of asthma in children 5 years and younger": https://ginasthma.org/2026-gina-strategy-report/
