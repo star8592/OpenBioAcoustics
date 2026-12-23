@@ -105,3 +105,12 @@ The current API requires explicit frame and hop durations. These descriptors are
 No background microphone access. Recording must be explicit, visible and user-initiated. Avoid bystanders and unrelated speech; do not collect raw GPS or contacts. Store raw audio only when necessary, consented and access-controlled; define retention/deletion and withdrawal handling.
 
 Pediatric recording requires applicable ethics review, guardian permission and age-appropriate child assent. Do not infer diagnosis or disease severity from a child's voice or cough. Adult models, thresholds and reference ranges must not be applied to children without independent pediatric validation.
+
+## 10. Local frame-analysis CLI
+
+The research CLI accepts mono normalized float32 little-endian PCM from stdin and writes a JSON object:
+```sh
+cat normalized-mono-f32le.pcm | cargo run --release --bin analyze_frames -- 16000 32 16
+cargo run --release --bin analyze_frames -- --self-test
+```
+Arguments are sample rate (Hz), frame length (ms) and hop length (ms). The output feature-set identifier is `generic_audio_frame_descriptors_v1`. The self-test emits synthetic data only. This CLI currently accepts already-decoded PCM; it is not an audio-file decoder and must not silently resample or normalize input.
