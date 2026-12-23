@@ -198,3 +198,10 @@ Scientific validity outranks feature count, demo polish, model novelty and shipp
 - Cross-checks Rust frame outputs on deterministic float32 multi-tone signals: RMS, zero-crossing rate, spectral centroid, spectral flatness and band-energy fractions.
 - Five time-separated frames are compared with explicit numeric tolerances.
 - Added this reference check as a required Research CI step; passing establishes numerical implementation agreement on the selected synthetic fixtures only, not clinical validity.
+
+### Research sprint 8 — 2026 evidence review and prospective prediction safeguards
+- Added `docs/respiratory-digital-biomarker-evidence-ledger-2026.md` covering GINA 2026, a 90-day adult smartphone vocal-biomarker cohort, the asthma acoustic-biomarker systematic review and a 2026 on-device cough paper.
+- Key methodological warning: one prospective vocal-biomarker study normalized participant scores using all normal sessions across the study period. This retrospective reference cannot be copied into a live alert pipeline because future observations would leak into past predictions.
+- New rule: every prospective index-time baseline may use only data available before that index time; document baseline freeze time, prediction horizon and label ascertainment.
+- Keep sustained phonation, cough, respiratory audio, PEF, spirometry and FeNO as separate modalities with separate measurement validity.
+- No pediatric extrapolation from adult cohorts. No clinical prediction claims from generic signal descriptors.
