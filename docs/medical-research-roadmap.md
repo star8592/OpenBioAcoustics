@@ -187,3 +187,9 @@ Scientific validity outranks feature count, demo polish, model novelty and shipp
 - Duplicate oscillometry frequency bins are rejected rather than averaged without a preregistered replicate protocol.
 - Pulse oximetry, symptom reports and acoustic labels are not silently collapsed into the same numeric asthma feature space.
 - Adapter is research-only and not connected to UI alerts or clinical decision pathways.
+
+### Research sprint 6 — frame-level acoustic descriptors and acquisition reproducibility
+- Added `src/acoustics.rs` with configurable frame/hop analysis and timestamped generic descriptors: RMS, zero-crossing rate, spectral centroid, spectral flatness and broad-band relative energy.
+- These are signal descriptors, not wheeze/crackle detectors or asthma biomarkers. No clinical labels or alert thresholds are emitted.
+- Added `docs/respiratory-audio-acquisition-protocol.md` to separate breathing, speech and naturally occurring cough tasks; record device/microphone/audio-processing metadata; and define quality, annotation, privacy and pediatric safeguards.
+- Next gates: compare fixed test vectors with an independent Python/R implementation, calibrate device paths, establish test-retest reliability, and quantify inter-rater annotation agreement before any physiological association study.
