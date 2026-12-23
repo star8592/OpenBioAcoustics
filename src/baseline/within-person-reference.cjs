@@ -66,12 +66,19 @@ function analyzeWithinPersonReference({ baselineObservations, currentObservation
 
   const expectedSignature = signature(current);
   for (const row of parsed) {
+    if (row._time >= current._time) {
+      return { status: 'invalid_temporal_order', reason: 'Baseline observations must all precede the current observation.' };
+    }
     if (signature(row) !== expectedSignature) {
       return { status: 'incomparable_context', reason: 'Feature, modality, protocol, device or reference context changed; do not pool observations.' };
     }
   }
 
-  if (current.quality_status !== 'accepted' || !Number.isFinite(current.value) || typeof current.value !== 'number') {\n    return { status: 'current_observation_unusable', reason: 'Current observation failed quality or numeric-value requirements; no comparison was calculated.' };\n  }\n\n  const valid = parsed.filter(row => row.quality_status === 'accepted' &&
+  if (current.quality_status !== 'accepted' || !Number.isFinite(current.value) || typeof current.value !== 'number') {
+    return { status: 'current_observation_unusable', reason: 'Current observation failed quality or numeric-value requirements; no comparison was calculated.' };
+  }
+
+  const valid = parsed.filter(row => row.quality_status === 'accepted' &&
     Number.isFinite(row.value) && typeof row.value === 'number');
   const rejectedCount = parsed.length - valid.length;
   valid.sort((a, b) => a._time - b._time);
@@ -99,7 +106,8 @@ function analyzeWithinPersonReference({ baselineObservations, currentObservation
 
   return {
     status: 'reference_comparison_available',
-    feature_key: current.feature_key,\n    unit: current.unit,
+    feature_key: current.feature_key,
+    unit: current.unit,
     modality: current.modality,
     protocol_version: current.protocol_version,
     device_signature: current.device_signature,
