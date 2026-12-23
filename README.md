@@ -37,5 +37,6 @@ The product roadmap is derived from respiratory medicine and measurement science
 - `docs/medical-research-roadmap.md`: first-principles research workstreams and evidence-based phase gates.
 - `docs/evidence-registry-and-review-standard.md`: source registry, evidence grading and review rules.
 - `docs/asthma-first-principles-baseline.md`: initial evidence-grounded synthesis connecting asthma mechanisms, observables, measurement limits and research questions.
+- `docs/respiratory-dataset-catalog.md`: dataset intake rules and candidate audit, including the 2026 SMART-Ped pediatric smartphone dataset.
 
 The initial scientific focus is anatomy → biophysics → physiology → pathophysiology → observable signals → measurement validity → longitudinal research. Clinical claims remain out of scope until independently validated.
