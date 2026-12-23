@@ -220,3 +220,16 @@ Sources:
 ## 10. Source quality and review rule
 
 Prefer GINA, national asthma guidelines, peer-reviewed systematic reviews, prospective cohorts, clinical trials and official registries. Record publication date, study population, age, design, outcome and limitations. Separate guideline recommendations from observational associations and hypotheses. Re-review evidence annually and whenever major guideline updates appear.
+ 
+## 11. Operational data collection page and within-person analysis gate
+
+The patient/caregiver research diary exposes `/triggers.html`. It stores contextual events separately from the existing encrypted symptom/PEF diary, reusing the same locally derived vault key while preserving the existing encrypted record blob. No server upload or precise location is involved.
+
+Event types include infection onset/contact, pollen/mold, temperature/humidity, pollution/smoke, exercise, sleep/night symptoms, medication adherence/reliever use, symptom worsening, PEF/lung-function measurements, clinician-adjudicated exacerbation, urgent care/ED/hospitalization and recovery milestones.
+
+Each event retains `occurred_at`, `recorded_at`, explicit `time_uncertainty_ms`, timezone, source and certainty. A family-entered symptom or exposure is not automatically promoted to a clinician-confirmed outcome.
+
+### N-of-1 matched-window analysis
+`src/triggers/n-of-1-matched-windows.cjs` accepts same-person matched exposed and unexposed windows with equal duration, the same context stratum and accepted data quality. It rejects cross-participant pooling, overlapping/reused windows and unmatched comparisons. It reports observed outcome proportions, proportion difference and discordant pair counts only.
+
+Default sample gates (5 pairs, 3 discordant pairs) are conservative software display gates, not power calculations, clinical thresholds or proof of statistical significance. A result passing them is still exploratory. The system must show `insufficient_data` otherwise.
