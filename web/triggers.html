@@ -24,7 +24,7 @@
 <section><h2>发作前后回顾</h2><p class="muted">以本人/家长报告的症状加重或医生确认的急性加重为时间锚点，回看此前14天与之后7天的记录。时间接近仅表示先后关系，不代表诱因或因果关系；不同证据等级分开展示。</p><div id="episodeReviews"></div></section>
 <section><h2>事件时间线</h2><p class="muted">按发生时间排序。每条记录保留录入时间、时间不确定性、来源和记录依据。事件同时发生不代表存在因果关系。</p><div id="events"></div><div class="actions"><button class="secondary" id="export">导出事件 JSON（未加密）</button><button class="secondary" id="lock">锁定档案</button></div><p class="small">导出文件包含敏感健康信息，请只在必要时导出并妥善保管。</p></section>
 </div>
-<script src="/episode-review.cjs"></script>
+<script src="/episode-review.js"></script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id),vaultKeyName='oba-vault-v1',contextKeyName='oba-context-v1';
