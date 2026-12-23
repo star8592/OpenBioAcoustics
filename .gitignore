@@ -3,3 +3,4 @@
 /recordings/
 /evidence/
 .env*
+\n# Android / Gradle\n.gradle/\n**/build/\nlocal.properties\n.idea/\n*.apk\n*.aab\n
