@@ -30,3 +30,11 @@ The local-first research UI currently includes:
 - `schemas/respiratory-recording-manifest.schema.json`: recording metadata contract.
 
 These pages are research prototypes, not clinical software. The manifest builder records an opaque consent-register reference and reviewer verification assertion; it does not store consent documents or verify legal consent by itself. Never commit identifiable health data or raw recordings to this repository.
+## Medical research foundation
+
+The product roadmap is derived from respiratory medicine and measurement science, not from feature-first app planning. See:
+- `docs/research-charter.md`: governing scientific, safety, pediatric, privacy and validation principles.
+- `docs/medical-research-roadmap.md`: first-principles research workstreams and evidence-based phase gates.
+- `docs/evidence-registry-and-review-standard.md`: source registry, evidence grading and review rules.
+
+The initial scientific focus is anatomy → biophysics → physiology → pathophysiology → observable signals → measurement validity → longitudinal research. Clinical claims remain out of scope until independently validated.
