@@ -54,3 +54,6 @@ The initial scientific focus is anatomy → biophysics → physiology → pathop
 
 - `src/timeline/temporal-alignment.cjs`: uncertainty-interval association of timestamped observations with recordings; no forced alignment at ambiguous clock boundaries.
 - `docs/respiratory-digital-biomarker-evidence-ledger-2026.md`: expanded with 2026 pediatric wearable, TACTICAS voice, AWARE smartphone and pediatric telemedicine evidence.
+
+- `schemas/longitudinal-observation-v1.2.0.schema.json`: additive event-time uncertainty contract for safe multimodal temporal association.
+- `src/timeline/temporal-alignment.cjs`: consumes explicit event and recording clock uncertainty; missing uncertainty is rejected.
