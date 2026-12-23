@@ -213,3 +213,6 @@ Scientific validity outranks feature count, demo polish, model novelty and shipp
 - Expanded the evidence ledger with pediatric impedance-plus-lung-sound monitoring, TACTICAS voice, AWARE smartphone acoustic study, pediatric telemedicine recommendations and a 2026 multimodal wearable scoping review.
 - Architecture decision: voice, cough, auscultation, chest movement/impedance, PEF, spirometry, FeNO and medication events remain distinct modalities. Temporal alignment precedes correlation; no causal or predictive claim is inferred from co-occurrence.
 - Pediatric near-term product value: structured symptom tracking, adherence/context records, pre-visit summaries and clinician-reviewed exports. Pediatric predictive alerts remain unvalidated.
+- Added schema v1.2.0 with optional `time_uncertainty_ms` bound on `observed_at`; keeps event occurrence time separate from record-entry time and never assumes unknown clock uncertainty is zero.
+- Temporal alignment implementation requires explicit event and recording uncertainty bounds and emits conservative three-state association rather than false precision.
+- v1.1.0 remains immutable; v1.2.0 is additive and versioned. Existing adapter remains explicitly pinned to v1.1.0 until a separate migration/test is approved.
