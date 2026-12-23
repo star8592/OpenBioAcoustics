@@ -1,0 +1,186 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/star8592/OpenBioAcoustics/blob/feat/local-research-mvp/schemas/asthma-context-event-v1.0.0.schema.json",
+  "title": "Asthma contextual exposure and susceptibility event v1.0.0",
+  "description": "Research-only event contract for timestamped triggers, susceptibility states and contextual factors. Does not diagnose or infer causation.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "event_id",
+    "subject_pseudonym",
+    "consent_reference",
+    "event_type",
+    "occurred_at",
+    "recorded_at",
+    "timezone",
+    "source",
+    "certainty"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "event_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9_-]+$"
+    },
+    "subject_pseudonym": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9_-]+$"
+    },
+    "consent_reference": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9_-]+$"
+    },
+    "event_type": {
+      "enum": [
+        "respiratory_infection_episode",
+        "infection_contact",
+        "pollen_exposure",
+        "mold_exposure",
+        "temperature_exposure",
+        "humidity_exposure",
+        "air_pollution_exposure",
+        "smoke_exposure",
+        "exercise_episode",
+        "sleep_period",
+        "night_symptom",
+        "medication_adherence_event",
+        "medication_change",
+        "indoor_irritant_exposure",
+        "animal_allergen_exposure",
+        "dust_mite_exposure",
+        "stressful_event",
+        "rhinitis_symptom",
+        "reflux_symptom",
+        "school_or_work_context",
+        "travel_context",
+        "other_context"
+      ]
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When exposure/state/event occurred; timezone offset required."
+    },
+    "recorded_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When this record was entered; never substitute for occurred_at."
+    },
+    "time_uncertainty_ms": {
+      "type": "number",
+      "minimum": 0
+    },
+    "timezone": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "duration_minutes": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 100800
+    },
+    "source": {
+      "enum": [
+        "participant_report",
+        "caregiver_report",
+        "connected_device",
+        "environmental_monitor",
+        "public_environmental_feed",
+        "clinician_entered",
+        "research_staff",
+        "imported_record"
+      ]
+    },
+    "certainty": {
+      "enum": [
+        "self_reported_certain",
+        "self_reported_approximate",
+        "device_measured",
+        "clinician_confirmed",
+        "laboratory_confirmed",
+        "environmental_estimate",
+        "unknown"
+      ]
+    },
+    "intensity": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "scale": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "quality_note": {
+          "type": "string",
+          "maxLength": 300
+        }
+      }
+    },
+    "details": {
+      "type": "object",
+      "description": "Type-specific optional details; keep raw facts and provenance, do not store inferred trigger labels here.",
+      "additionalProperties": true
+    },
+    "coarse_location": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "region_code": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "setting": {
+          "enum": [
+            "home",
+            "school",
+            "work",
+            "outdoors",
+            "transport",
+            "healthcare",
+            "other",
+            "unknown"
+          ]
+        },
+        "location_precision": {
+          "enum": [
+            "city",
+            "postal_area",
+            "neighborhood",
+            "indoor_setting",
+            "not_recorded"
+          ]
+        }
+      }
+    },
+    "related_event_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "maxItems": 50,
+      "items": {
+        "type": "string",
+        "maxLength": 128
+      }
+    },
+    "notes": {
+      "type": "string",
+      "maxLength": 1000
+    }
+  }
+}
