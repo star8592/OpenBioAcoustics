@@ -45,5 +45,7 @@ The product roadmap is derived from respiratory medicine and measurement science
 - `docs/home-respiratory-observation-protocol-draft.md`: task-specific home capture protocol, repeatability gates, baseline eligibility and pediatric safeguards (draft; requires clinical/ethics review).
 - `src/baseline/within-person-reference.cjs` and `docs/within-person-reference-engine.md`: research-only robust within-person reference comparison with explicit unit/device/protocol/context gates.
 - `src/baseline/observation-adapter.cjs`: explicit v1.1.0 spirometry/FeNO/oscillometry feature adapter with quality and modality boundaries.
+- `src/acoustics.rs`: frame-level generic audio descriptors (RMS, zero-crossing rate, spectral centroid/flatness and broad-band energy fractions); explicitly non-diagnostic.
+- `docs/respiratory-audio-acquisition-protocol.md`: task-separated acquisition, device metadata, quality control, annotation and pediatric/privacy safeguards.
 
 The initial scientific focus is anatomy → biophysics → physiology → pathophysiology → observable signals → measurement validity → longitudinal research. Clinical claims remain out of scope until independently validated.
