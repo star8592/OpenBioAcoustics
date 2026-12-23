@@ -23,7 +23,7 @@ class MainActivity : Activity() {
         override fun onReceive(context: Context?, intent: Intent?) {
             val state = intent?.getStringExtra(AudioCaptureService.EXTRA_STATE) ?: return
             status.text = when {
-                state == "recording" -> "录音中：PCM 48 kHz / 16-bit / 单声道\n每10秒生成一个独立 AES-GCM 加密文件。"
+                state.startsWith("recording:") -> "录音中：PCM ${state.substringAfter(':')} Hz / 16-bit / 单声道\n每10秒生成一个独立 AES-GCM 加密文件。"
                 state == "stopped" -> "录音已停止。已完成的加密分段保存在本机。"
                 state == "permission_denied" -> "未获得麦克风权限，录音未启动。"
                 state.startsWith("error:") -> "录音失败：$state"
