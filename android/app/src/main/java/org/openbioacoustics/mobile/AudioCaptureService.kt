@@ -9,6 +9,7 @@ import android.content.Intent
 import android.content.pm.ServiceInfo
 import android.graphics.drawable.Icon
 import android.media.AudioFormat
+import android.media.AudioManager
 import android.media.AudioRecord
 import android.media.MediaRecorder
 import android.os.Build
@@ -35,6 +36,7 @@ class AudioCaptureService : Service() {
     @Volatile private var recorder: AudioRecord? = null
     private var worker: Thread? = null
     private var writer: EncryptedChunkWriter? = null
+    private var recordingCallback: AudioManager.AudioRecordingCallback? = null
 
     override fun onBind(intent: Intent?): IBinder? = null
 
@@ -117,8 +119,21 @@ class AudioCaptureService : Service() {
             recorder = localRecorder
             val outputDir = File(filesDir, "encrypted-recordings")
             writer = EncryptedChunkWriter(outputDir, selectedRate, 10)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                val callback = object : AudioManager.AudioRecordingCallback() {
+                    override fun onRecordingConfigChanged(configs: MutableList<android.media.AudioRecordingConfiguration>) {
+                        val silenced = localRecorder?.activeRecordingConfiguration?.isClientSilenced == true
+                        publishState(if (silenced) "recording:$selectedRate:silenced" else "recording:$selectedRate")
+                    }
+                }
+                localRecorder.registerAudioRecordingCallback(mainExecutor, callback)
+                recordingCallback = callback
+            }
             localRecorder.startRecording()
-            publishState("recording:$selectedRate")
+            val initialSilenced = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                localRecorder.activeRecordingConfiguration?.isClientSilenced == true
+            } else false
+            publishState(if (initialSilenced) "recording:$selectedRate:silenced" else "recording:$selectedRate")
             val samples = ShortArray(bufferBytes / 2)
             var lastHeartbeat = System.currentTimeMillis()
             while (running) {
@@ -142,6 +157,10 @@ class AudioCaptureService : Service() {
             publishState(terminalState)
         } finally {
             running = false
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                runCatching { recordingCallback?.let { localRecorder?.unregisterAudioRecordingCallback(it) } }
+            }
+            recordingCallback = null
             runCatching { localRecorder?.stop() }
             runCatching { localRecorder?.release() }
             recorder = null
@@ -176,6 +195,7 @@ class AudioCaptureService : Service() {
         sendBroadcast(Intent(ACTION_STATE).setPackage(packageName).putExtra(EXTRA_STATE, state))
         val text = when {
             state.startsWith("recording:") -> "录音正在本机加密保存"
+            state.endsWith(":silenced") -> "系统正在静音录音输入，请检查麦克风隐私设置或其他录音应用"
             state.startsWith("error:") -> "录音异常：请检查应用"
             else -> "录音已停止"
         }
