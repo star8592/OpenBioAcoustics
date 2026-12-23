@@ -67,3 +67,51 @@
 - The strongest immediate engineering task is measurement reliability and prospective data integrity—not a clinical classifier.
 - For any future prognostic model, predefine index time, prediction horizon, outcome adjudication, missing-data handling, participant-level splits, calibration, decision thresholds and external validation.
 - Pediatric validation must be independent and age-stratified; family motivation is not a substitute for ethics review, guardian permission and child assent.
+
+ 
+## E-005 — Pediatric acute-asthma multimodal wearable monitoring
+
+- Citation: *Monitoring Respiratory Health in Children With Acute Asthma Using Wearable Electrical Bioimpedance and Breath Sounds: Observational Case-Control Study.* JMIR mHealth and uHealth. 2026;14:e72979. DOI: 10.2196/72979.
+- Source: https://mhealth.jmir.org/2026/1/e72979
+- Study context: pediatric intensive-care acute asthma; multimodal wearable impedance pneumography and multichannel lung sounds, compared with healthy controls. The abstract reports 17 children admitted with acute asthma and 9 controls; detailed analyses report a patient subset of 13.
+- Findings: respiratory timing and phase-contextualized acoustic subband indicators changed from acute presentation toward discharge; feasibility signal only.
+- Limitations: small, hospital-based, acute-phase cohort; not a home longitudinal early-warning validation, not a consumer smartphone validation and not evidence that these markers predict attacks before symptoms.
+- Design implication: respiratory phase should be independently measured or carefully annotated before phase-specific acoustic analysis. Do not infer inspiration/expiration from generic amplitude activity alone.
+
+## E-006 — TACTICAS prospective voice study
+
+- Citation: van Bemmel L, Reinders LG, van Helvoort HAC, et al. *Voice as a biomarker for early exacerbation detection in asthma and COPD: the TACTICAS study.* ERJ Open Research. 2026;12(6):01737-2025. DOI: 10.1183/23120541.01737-2025.
+- Source: https://publications.ersnet.org/content/erjor/12/6/01737-2025
+- Design: 73 participants (35 asthma, 38 COPD), daily home voice samples over three months; 38 exacerbations captured in 35 participants.
+- Reported changes at onset included shorter sustained vowel duration and increases in shimmer and noise-to-harmonics ratio.
+- Limitations: mixed asthma/COPD older cohort (mean age 62); voice features are not direct lung-sound features; modest event count and no pediatric validation.
+- Design implication: implement voice as a distinct modality and study its own acquisition, quality and longitudinal features. Do not merge voice and respiratory auscultation into one feature distribution.
+
+## E-007 — Smartphone acoustic airway evaluation study
+
+- Study: Acoustic Waveform Respiratory Evaluation (AWARE), ClinicalTrials.gov NCT06512064; listed as recruiting in the September 30, 2026 listing.
+- Listing: https://www.centerwatch.com/clinical-trials/listings/NCT06512064/acoustic-waveform-respiratory-evaluation
+- Research question: smartphone speaker/microphone measurements compared with spirometry and oscillometry, with asthma and other airway conditions; includes supervised and at-home repeatability and participants' own devices.
+- Status is time-sensitive; verify directly in ClinicalTrials.gov before relying on recruitment status or protocol amendments.
+- Design implication: device repeatability, home-vs-clinic differences and cross-device transfer must be explicit validation gates, not post-hoc caveats.
+
+## E-008 — Pediatric telemedicine and digital asthma management recommendations
+
+- Source: *Evidence-based clinical recommendations on the use of telemedicine for the management of children, adolescents and young adults with moderate-severe asthma.* 2026.
+- Source: https://link.springer.com/article/10.1186/s13052-026-02219-4
+- The guideline supports symptom-monitoring apps/platforms between visits with conditional recommendations; evidence for digital early exacerbation detection in children remains limited and the relevant recommendation is expert-opinion based.
+- Design implication: the near-term product value should include structured symptom monitoring, adherence/context capture, pre-visit summaries and clinician-reviewed longitudinal exports. Do not claim a validated pediatric early-warning function.
+
+## E-009 — 2026 scoping review of multimodal wearable asthma monitoring
+
+- Source: *Multimodal wearable sensor fusion and explainable edge artificial intelligence for early detection of asthma exacerbations: a scoping review.* 2026.
+- Source: https://www.sciencedirect.com/science/article/pii/S1386505626006118
+- The review maps 11 records across digital inhaler, home auscultation, pediatric impedance-plus-acoustic monitoring and related wearable respiratory sensing. It notes that a proposed wrist-PPG/chest-kinematics/acoustic fusion system is not yet clinically validated.
+- Design implication: PPG-derived respiratory features are candidate correlates, not direct airway-resistance measurements. Any fusion model must prove incremental value over simpler clinical and symptom measures.
+
+## Updated evidence-derived architecture decisions
+
+1. Keep separate feature namespaces and acquisition protocols for voice, cough, respiratory auscultation, impedance/chest movement, PEF, spirometry, FeNO and medication events.
+2. Build uncertainty-aware temporal association before multimodal correlation; preserve event time, entry time, device clock uncertainty and recording clock uncertainty.
+3. Phase-specific acoustic analysis must be anchored to independent phase references or adjudicated annotations. Generic sound activity is not a respiratory-phase ground truth.
+4. Near-term pediatric product claims should focus on structured tracking, data quality, clinician-reviewed summaries and adherence support; predictive alerts remain a research hypothesis.
