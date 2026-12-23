@@ -115,3 +115,47 @@
 2. Build uncertainty-aware temporal association before multimodal correlation; preserve event time, entry time, device clock uncertainty and recording clock uncertainty.
 3. Phase-specific acoustic analysis must be anchored to independent phase references or adjudicated annotations. Generic sound activity is not a respiratory-phase ground truth.
 4. Near-term pediatric product claims should focus on structured tracking, data quality, clinician-reviewed summaries and adherence support; predictive alerts remain a research hypothesis.
+
+ 
+## E-010 — GINA 2026: exacerbation triggers and risk are multifactorial
+
+- Source: GINA 2026 Strategy Report, https://www.ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf
+- GINA describes viral respiratory infections, allergen exposure, pollution, seasonal changes/return to school and poor adherence to ICS-containing treatment among common exacerbation triggers. It explicitly notes that some exacerbations occur without a known exposure and that severe exacerbations can occur despite mild or apparently controlled symptoms.
+- Design implication: represent external exposure, dynamic susceptibility, treatment/adherence and clinical outcome separately; do not infer low risk from low symptom burden alone.
+
+## E-011 — Respiratory viruses and acute asthma
+
+- Source: 2025 systematic review/meta-analysis, 111 studies, https://publications.ersnet.org/lookup/doi/10.1183/16000617.0179-2025
+- Respiratory viruses were more prevalent in acute than stable asthma, with rhinovirus prominent in children. However, viruses were also detected in stable asthma; positive viral detection alone does not prove causation in an individual episode.
+- Design implication: capture infection syndrome, onset/resolution, test provenance, contact context and competing exposures; analyze temporally ordered within-person patterns.
+
+## E-012 — Cold and sudden temperature drops
+
+- Source: 18-city Chinese longitudinal study, 4,467 adults and 79,217 daily PEF records, https://pubmed.ncbi.nlm.nih.gov/34843761/
+- Cold exposure and sudden temperature drops were associated with greater diurnal PEF variation and increased exacerbation risk over short lags in this adult cohort.
+- Limitation: adult cohort; population-level association does not establish a child's personal response or a universal temperature threshold.
+- Design implication: ingest local hourly/daily temperature, humidity and rate-of-change; estimate person-specific associations and lags rather than hardcode city-season rules.
+
+## E-013 — Exercise-induced bronchoconstriction in children
+
+- Source: pediatric EIB consensus, https://pmc.ncbi.nlm.nih.gov/articles/PMC11674617/
+- Exercise-related bronchoconstriction involves complex osmotic/thermal mechanisms; cold/dry air, pollution and allergen exposures can modify susceptibility. Exercise should not be universally avoided.
+- Design implication: capture activity intensity/duration, environment, symptom timing during and after exertion, and clinician-supervised objective testing where available.
+
+## E-014 — Night-time symptoms and circadian variation
+
+- Sources: GINA 2026 symptom patterns; NHLBI circadian study summary https://www.nhlbi.nih.gov/news/2021/study-biological-clock-may-explain-why-asthma-worsens-night; National Asthma Council sleep guidance https://files.nationalasthma.org.au/resources/NAC034-Sleep-and-asthma-Information-for-health-professionals-2024_v3.pdf
+- Night/early-morning symptoms are characteristic of asthma variability and repeated night waking indicates suboptimal control. Circadian physiology contributes, although the precise mechanisms are not fully resolved.
+- Design implication: model night symptoms as both an outcome/control marker and a time-of-day pattern, not merely an external trigger.
+
+## E-015 — Pollen and thunderstorm asthma
+
+- Sources: Australian Asthma Handbook https://www.asthmahandbook.org.au/clinical-topics/thunderstorm-asthma; World Allergy Organization Journal review https://www.worldallergyorganizationjournal.org/article/S1939-4551(22)00010-2/fulltext
+- Pollen effects depend on sensitization and exposure. Specific thunderstorm conditions can fragment pollen and produce respirable particles; thunderstorm asthma is uncommon but potentially severe.
+- Design implication: combine pollen taxon/concentration, sensitization, wind/gusts and storm timing; do not use season or thunderstorm alone as a universal trigger.
+
+## E-016 — Public reporting on Barbie Hsu (Da S)
+
+- Sources: Associated Press https://apnews.com/article/7f4910f6a22f1a23a5b72db8d6b95e75; Taipei Times https://www.taipeitimes.com/News/front/archives/2025/02/03/2003831276
+- Public reporting attributes her death to influenza-associated pneumonia after contracting influenza during travel. These reports do not establish asthma as the cause of death.
+- Design implication: do not cite this case as an asthma death or infer private medical history.
