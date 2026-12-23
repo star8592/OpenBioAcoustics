@@ -142,3 +142,18 @@ No feature may imply a diagnosis, rule out an exacerbation or replace a clinicia
 ## Decision rule
 
 Scientific validity outranks feature count, demo polish, model novelty and shipping speed. When evidence is weak, the product should display uncertainty or omit the inference—not invent confidence.
+
+## Research sprint 1 — causal map and measurement contracts (added 2026-12-23)
+
+### Deliverables
+- `docs/respiratory-causal-map-and-observable-signals.md`: anatomy/biophysics → physiology → pathology → observable signals; modality-to-question matrix; sound event ontology; falsifiable hypotheses.
+- `docs/measurement-modality-specifications.md`: explicit measurands, mandatory metadata, quality checks and claim boundaries for audio, spirometry, PEF, oscillometry, FeNO, pulse oximetry and self-report/context.
+- GINA 2026 preschool diagnostic framework must be represented as a clinician-led, longitudinal clinical assessment; no audio-only pediatric asthma diagnosis.
+- Pediatric reference values must be age/height/population-aware and independently validated. Do not silently inherit adult thresholds.
+
+### Exit criteria
+1. Each existing data field maps to a defined construct or is marked engineering-only.
+2. Audio features are never labelled as airflow, airway caliber, inflammation or oxygenation.
+3. Event annotations are distinct from disease labels and clinical diagnoses.
+4. Missingness, poor signal and capture-policy silence are explicit quality states.
+5. Every proposed derived metric has a falsifiable hypothesis, reference method and uncertainty statement.
