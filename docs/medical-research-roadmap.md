@@ -64,6 +64,7 @@ Build an internationally grounded, first-principles research program for respira
 
 ### C3. Open datasets
 - Inventory respiratory sound, cough, lung-function, wearable and multimodal datasets.
+- Initial candidate catalog: `docs/respiratory-dataset-catalog.md`. SMART-Ped is a high-priority pediatric smartphone-acoustic candidate, pending version/license/participant-split/label audit.
 - Audit licenses, consent/provenance, age and disease composition, recording protocol, label source, device, missingness, duplicate participants and patient leakage.
 - Deliver: dataset cards and a go/no-go decision per dataset.
 
