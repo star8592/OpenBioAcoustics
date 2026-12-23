@@ -169,3 +169,12 @@ Scientific validity outranks feature count, demo polish, model novelty and shipp
 - First validate technical and within-person repeatability, device/room/task effects and natural day-to-day variability.
 - Baselines are modality/task-specific and provisional until sufficient valid observations and confounder handling are demonstrated.
 - No pediatric data collection or live alert without applicable ethics, guardian permission/child assent, clinician oversight and safety governance.
+
+### Research sprint 4 — isolated personal reference engine
+- Implemented `src/baseline/within-person-reference.cjs` and contract in `docs/within-person-reference-engine.md`.
+- Strictly isolate each reference set by pseudonymous participant, feature, unit, modality, protocol, device signature and reference context.
+- Require baseline observations to precede the current event; exclude rejected/missing values; report insufficient data explicitly.
+- Use median/MAD/IQR and an exploratory Theil–Sen slope; when MAD is zero, return no standardized deviation score.
+- The caller must explicitly provide minimum observation count and time span; no universal clinical threshold is hard-coded.
+- Synthetic tests cover participant isolation, device mismatch, time ordering, quality rejection, duplicate IDs, zero MAD and order invariance.
+- This component is descriptive only and is not connected to the user-facing timeline or any alert/clinical decision path.
