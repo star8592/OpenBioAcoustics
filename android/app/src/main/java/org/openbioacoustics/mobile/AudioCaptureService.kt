@@ -117,8 +117,14 @@ class AudioCaptureService : Service() {
             val samples = ShortArray(bufferBytes / 2)
             while (running) {
                 val count = localRecorder.read(samples, 0, samples.size, AudioRecord.READ_BLOCKING)
-                if (count > 0) writer?.write(samples, 0, count)
-                else if (count < 0) throw IllegalStateException("AudioRecord read failed: $count")
+                if (count > 0) {
+                    writer?.write(samples, 0, count)
+                } else if (count < 0) {
+                    // AudioRecord.stop() may unblock READ_BLOCKING with a negative status.
+                    // Treat it as an error only when capture was not intentionally stopped.
+                    if (running) throw IllegalStateException("AudioRecord read failed: $count")
+                    break
+                }
             }
         } catch (failure: Throwable) {
             terminalState = "error:${failure.javaClass.simpleName}:${failure.message ?: "unknown"}"
