@@ -51,3 +51,6 @@ The product roadmap is derived from respiratory medicine and measurement science
 - `docs/respiratory-digital-biomarker-evidence-ledger-2026.md`: dated evidence review with design implications and explicit evidence gaps.
 
 The initial scientific focus is anatomy → biophysics → physiology → pathophysiology → observable signals → measurement validity → longitudinal research. Clinical claims remain out of scope until independently validated.
+
+- `src/timeline/temporal-alignment.cjs`: uncertainty-interval association of timestamped observations with recordings; no forced alignment at ambiguous clock boundaries.
+- `docs/respiratory-digital-biomarker-evidence-ledger-2026.md`: expanded with 2026 pediatric wearable, TACTICAS voice, AWARE smartphone and pediatric telemedicine evidence.
