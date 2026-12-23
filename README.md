@@ -13,6 +13,10 @@ Researchers, clinicians, engineers and patient advocates are welcome. See docs/r
 目前仅提供实验性声学计算，不用于诊断、排除疾病或指导治疗。
 代码采用 Apache-2.0。禁止在公开 issue 或仓库上传个人健康录音及可识别信息。
 
+## Native Android
+
+- `android/`: independent native Android app prototype for explicit, local-only PCM capture with per-chunk AES-GCM encryption using Android Keystore. See `android/README.md` for platform constraints and test gates.
+
 ## Research web tools (experimental)
 
 The local-first research UI currently includes:
