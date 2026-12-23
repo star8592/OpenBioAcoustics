@@ -110,3 +110,24 @@ test('does not calculate a comparison from an unusable current observation', () 
   assert.equal(result.status, 'current_observation_unusable');
   assert.equal(result.comparison, undefined);
 });
+
+test('baseline statistics are invariant to input ordering', () => {
+  const observations = [row(0, 10), row(1, 11), row(2, 9), row(3, 10), row(4, 10)];
+  const current = row(6, 13, { event_id: 'current' });
+  const forward = analyzeWithinPersonReference({ baselineObservations: observations, currentObservation: current, config });
+  const reversed = analyzeWithinPersonReference({ baselineObservations: [...observations].reverse(), currentObservation: current, config });
+  assert.equal(forward.baseline.median, reversed.baseline.median);
+  assert.equal(forward.baseline.mad, reversed.baseline.mad);
+  assert.equal(forward.baseline.iqr, reversed.baseline.iqr);
+  assert.equal(forward.baseline.theil_sen_slope_per_day, reversed.baseline.theil_sen_slope_per_day);
+});
+
+test('requires explicit unit and protocol context', () => {
+  const invalid = row(0, 10);
+  delete invalid.unit;
+  assert.throws(() => analyzeWithinPersonReference({
+    baselineObservations: [invalid],
+    currentObservation: row(6, 12, { event_id: 'current' }),
+    config
+  }), /unit is required/);
+});
