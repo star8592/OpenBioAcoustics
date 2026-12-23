@@ -38,5 +38,7 @@ The product roadmap is derived from respiratory medicine and measurement science
 - `docs/evidence-registry-and-review-standard.md`: source registry, evidence grading and review rules.
 - `docs/asthma-first-principles-baseline.md`: initial evidence-grounded synthesis connecting asthma mechanisms, observables, measurement limits and research questions.
 - `docs/respiratory-dataset-catalog.md`: dataset intake rules and candidate audit, including the 2026 SMART-Ped pediatric smartphone dataset.
+- `docs/respiratory-causal-map-and-observable-signals.md`: causal chain from biology to measurable signals, event ontology and falsifiable research hypotheses.
+- `docs/measurement-modality-specifications.md`: measurands, required metadata, quality gates and limits for audio, spirometry, PEF, oscillometry, FeNO, SpO2 and symptom/context data.
 
 The initial scientific focus is anatomy → biophysics → physiology → pathophysiology → observable signals → measurement validity → longitudinal research. Clinical claims remain out of scope until independently validated.
