@@ -123,3 +123,34 @@ test('rejects unsupported schema versions rather than guessing field semantics',
     payload: { value_ppb: 18, maneuver_quality: 'acceptable', device_model: 'feno-a' }
   }, options), /schema_version must be 1.1.0/);
 });
+
+test('adapted FeNO observations can enter a participant-isolated descriptive reference set', () => {
+  const { analyzeWithinPersonReference } = require('../../src/baseline/within-person-reference.cjs');
+  const observations = [];
+  for (let day = 1; day <= 5; day++) {
+    const adapted = extractNumericResearchFeatures({
+      ...base,
+      event_id: 'feno-day-' + day,
+      observed_at: new Date(Date.UTC(2026, 11, day)).toISOString(),
+      event_type: 'feno_measurement',
+      payload: { value_ppb: 15 + day, maneuver_quality: 'acceptable', device_model: 'feno-a' }
+    }, options);
+    observations.push(adapted.features[0]);
+  }
+  const current = extractNumericResearchFeatures({
+    ...base,
+    event_id: 'feno-current',
+    observed_at: '2026-12-10T09:30:00+08:00',
+    event_type: 'feno_measurement',
+    payload: { value_ppb: 24, maneuver_quality: 'acceptable', device_model: 'feno-a' }
+  }, options).features[0];
+  const result = analyzeWithinPersonReference({
+    baselineObservations: observations,
+    currentObservation: current,
+    config: { minValidObservations: 5, minSpanDays: 4 }
+  });
+  assert.equal(result.status, 'reference_comparison_available');
+  assert.equal(result.feature_key, 'feno.value');
+  assert.equal(result.unit, 'ppb');
+  assert.equal(result.baseline.valid_observations, 5);
+});
