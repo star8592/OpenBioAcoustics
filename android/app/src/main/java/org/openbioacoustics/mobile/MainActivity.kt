@@ -29,7 +29,7 @@ class MainActivity : Activity() {
                 state.startsWith("error:") -> "录音失败：$state"
                 else -> state
             }
-            val active = state == "recording"
+            val active = state.startsWith("recording:")
             startButton.isEnabled = !active
             stopButton.isEnabled = active
         }
