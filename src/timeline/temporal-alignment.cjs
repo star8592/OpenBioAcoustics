@@ -28,6 +28,10 @@ function alignObservationTimesToRecording({ recording, observations }) {
   }
   const end = start + recording.duration_ms;
   const recordingUncertainty = uncertainty(recording.clock_uncertainty_ms, 'recording.clock_uncertainty_ms');
+  const possibleRecordingStart = start - recordingUncertainty;
+  const definiteRecordingStart = start + recordingUncertainty;
+  const definiteRecordingEnd = end - recordingUncertainty;
+  const possibleRecordingEnd = end + recordingUncertainty;
 
   const aligned = observations.map((observation, index) => {
     if (!observation || typeof observation !== 'object') throw new TypeError('observations[' + index + '] must be an object');
@@ -38,11 +42,6 @@ function alignObservationTimesToRecording({ recording, observations }) {
 
     const eventEarliest = observed - eventUncertainty;
     const eventLatest = observed + eventUncertainty;
-    const possibleRecordingStart = start - recordingUncertainty;
-    const definiteRecordingStart = start + recordingUncertainty;
-    const definiteRecordingEnd = end - recordingUncertainty;
-    const possibleRecordingEnd = end + recordingUncertainty;
-
     let status;
     if (eventLatest < possibleRecordingStart || eventEarliest > possibleRecordingEnd) {
       status = 'definitely_outside_recording';
