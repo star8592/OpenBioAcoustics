@@ -69,7 +69,7 @@ class MainActivity : Activity() {
             state.startsWith("recording:") && fresh -> {
                 val rate = state.substringAfter(":").substringBefore(":")
                 val warning = if (state.endsWith(":silenced")) "警告：Android 音频框架正在静音输入，请检查麦克风隐私设置或并发录音。\n" else ""
-                status.text = "$warning录音中：PCM $rate Hz / 16-bit / 单声道\n可通过应用或持续通知停止录音。"
+                status.text = "${warning}录音中：PCM $rate Hz / 16-bit / 单声道\n可通过应用或持续通知停止录音。"
                 startButton.isEnabled = false
                 stopButton.isEnabled = true
             }
