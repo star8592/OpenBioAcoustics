@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#087e8b"><link rel="manifest" href="/manifest.webmanifest"><title>长期趋势 · OpenBioAcoustics</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f6f8;color:#173344;font:15px/1.55 system-ui,sans-serif}main{max-width:960px;margin:auto;padding:20px}header,section{background:#fff;border:1px solid #d8e3e9;border-radius:14px;padding:18px;margin:14px 0}h1{font-size:25px;margin:0}h2{font-size:18px;margin:0 0 12px}p,.muted{color:#607583}input,button{font:inherit;padding:10px;border:1px solid #bdcbd3;border-radius:8px}button{cursor:pointer;background:#087e8b;color:#fff;border-color:#087e8b}input{max-width:100%;width:280px}#status{min-height:24px;color:#087e8b}svg{width:100%;height:auto;display:block}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{background:#f5f8f9;border-radius:10px;padding:12px}.stat b{font-size:22px;display:block}.event{padding:10px 0;border-bottom:1px solid #e3eaee}.event:last-child{border:0}.tag{display:inline-block;background:#e7f4f3;border-radius:20px;padding:2px 8px;font-size:12px;margin-right:5px}.hidden{display:none}@media(max-width:600px){main{padding:10px}.stats{grid-template-columns:1fr 1fr}header,section{padding:14px}}
+</style></head><body><main>
+<header><h1>呼吸健康长期趋势</h1><p>解锁本机加密档案，查看既有症状与峰流速记录。此页面只读，不上传或修改档案。</p><p><a href="/">返回研究日记</a> · <a href="/annotator.html">声学标注</a> · <a href="/registry.html">研究数据登记</a></p></header>
+<section id="unlock"><h2>解锁加密档案</h2><label for="password">档案密码</label><p><input id="password" type="password" minlength="12" autocomplete="current-password" placeholder="至少12位密码"> <button id="open">解锁并查看趋势</button></p><p id="status" role="status" aria-live="polite">数据仅从当前浏览器的本地加密存储读取。</p></section>
+<div id="dashboard" class="hidden">
+<section><h2>记录概览</h2><div class="stats"><div class="stat"><b id="count">0</b><span class="muted">记录总数</span></div><div class="stat"><b id="pefCount">0</b><span class="muted">峰流速测量</span></div><div class="stat"><b id="symptomCount">0</b><span class="muted">有症状记录</span></div></div></section>
+<section><h2>峰流速历史（L/min）</h2><p class="muted">仅绘制实际录入值，不推断个人正常范围、危险区间或用药建议。测量方法、设备和时点不同会影响可比性。</p><div id="chart"></div><p id="pefSummary" class="muted"></p></section>
+<section><h2>症状记录时间线</h2><div id="events"></div></section>
+<section><button id="lock">锁定并清除页面内存</button></section>
+</div>
+<footer><p>重要：图表不是哮喘控制评分，也不能预测或排除急性发作。请遵循医生制定的个人哮喘行动计划；严重呼吸困难等急症征象应立即寻求急救，不要等待应用分析。</p></footer>
+</main><script>
+'use strict';
+const $=id=>document.getElementById(id),storageKey='oba-vault-v1';
+const fromB64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function deriveKey(password,salt){const material=await crypto.subtle.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:310000,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['decrypt'])}
+let rows=[];
+function text(tag,value,cls){const e=document.createElement(tag);e.textContent=value;if(cls)e.className=cls;return e}
+function renderChart(points){
+ const host=$('chart');host.replaceChildren();
+ if(!points.length){host.append(text('p','暂无峰流速记录。'));return}
+ const width=760,height=280,left=64,right=24,top=18,bottom=52,innerW=width-left-right,innerH=height-top-bottom;
+ const vals=points.map(p=>p.value),min=Math.max(0,Math.floor(Math.min(...vals)*.8/20)*20),max=Math.ceil(Math.max(...vals)*1.1/20)*20||100,range=Math.max(20,max-min);
+ const x=i=>left+(points.length===1?innerW/2:i*innerW/(points.length-1)),y=v=>top+(max-v)*innerH/range;
+ const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 '+width+' '+height);svg.setAttribute('role','img');svg.setAttribute('aria-label','峰流速历史趋势图');
+ for(let i=0;i<=4;i++){const v=min+range*i/4,yy=y(v),line=document.createElementNS(ns,'line');line.setAttribute('x1',left);line.setAttribute('x2',width-right);line.setAttribute('y1',yy);line.setAttribute('y2',yy);line.setAttribute('stroke','#dce6eb');svg.append(line);const label=document.createElementNS(ns,'text');label.setAttribute('x',left-10);label.setAttribute('y',yy+4);label.setAttribute('text-anchor','end');label.setAttribute('font-size','11');label.setAttribute('fill','#607583');label.textContent=Math.round(v);svg.append(label)}
+ if(points.length>1){const poly=document.createElementNS(ns,'polyline');poly.setAttribute('points',points.map((p,i)=>x(i)+','+y(p.value)).join(' '));poly.setAttribute('fill','none');poly.setAttribute('stroke','#087e8b');poly.setAttribute('stroke-width','3');poly.setAttribute('stroke-linecap','round');poly.setAttribute('stroke-linejoin','round');svg.append(poly)}
+ points.forEach((p,i)=>{const circle=document.createElementNS(ns,'circle');circle.setAttribute('cx',x(i));circle.setAttribute('cy',y(p.value));circle.setAttribute('r','5');circle.setAttribute('fill','#087e8b');const title=document.createElementNS(ns,'title');title.textContent=p.time+'：'+p.value+' L/min';circle.append(title);svg.append(circle)});
+ const first=points[0].time.slice(0,10),last=points[points.length-1].time.slice(0,10);for(const [xx,labelText] of [[left,first],[width-right,last]]){const t=document.createElementNS(ns,'text');t.setAttribute('x',xx);t.setAttribute('y',height-18);t.setAttribute('font-size','11');t.setAttribute('fill','#607583');t.textContent=labelText;svg.append(t)}
+ host.append(svg);
+}
+function render(){
+ const sorted=[...rows].sort((a,b)=>new Date(a.time||0)-new Date(b.time||0));
+ const pefs=sorted.filter(r=>Number.isFinite(r.pef)&&r.pef>0);
+ const symptomatic=sorted.filter(r=>r.symptom&&r.symptom!=='无');
+ $('count').textContent=String(sorted.length);$('pefCount').textContent=String(pefs.length);$('symptomCount').textContent=String(symptomatic.length);
+ renderChart(pefs);$('pefSummary').textContent=pefs.length?'共 '+pefs.length+' 次记录；最低 '+Math.min(...pefs.map(x=>x.pef))+'，最高 '+Math.max(...pefs.map(x=>x.pef))+' L/min。数值仅作历史展示，不构成风险分区。':'尚无峰流速测量值。';
+ const host=$('events');host.replaceChildren();if(!sorted.length){host.append(text('p','档案中暂无记录。'));return}
+ [...sorted].reverse().forEach(r=>{const item=document.createElement('div');item.className='event';const date=new Date(r.time||0);item.append(text('strong',Number.isNaN(date.getTime())?'时间未记录':date.toLocaleString()));item.append(document.createTextNode(' '));item.append(text('span',r.symptom||'症状未记录','tag'));if(Number.isFinite(r.pef))item.append(text('span','峰流速 '+r.pef+' L/min','tag'));host.append(item)});
+}
+$('open').onclick=async()=>{try{const password=$('password').value;if(password.length<12)throw Error('密码至少需要12位。');const raw=localStorage.getItem(storageKey);if(!raw)throw Error('当前浏览器未找到加密档案。');const meta=JSON.parse(raw);if(meta.version!==1)throw Error('不支持的档案版本。');const key=await deriveKey(password,fromB64(meta.salt));const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:fromB64(meta.iv)},key,fromB64(meta.ciphertext));rows=JSON.parse(new TextDecoder().decode(plain));if(!Array.isArray(rows))throw Error('档案格式不正确。');$('password').value='';$('unlock').classList.add('hidden');$('dashboard').classList.remove('hidden');render()}catch(e){rows=[];$('status').textContent='解锁失败：'+e.message}};
+$('lock').onclick=()=>{rows=[];$('dashboard').classList.add('hidden');$('unlock').classList.remove('hidden');$('status').textContent='已锁定，页面内存中的记录已清除。'};
+if(!window.crypto?.subtle)$('status').textContent='当前浏览器不支持 WebCrypto，无法安全解锁档案。';
+if('serviceWorker' in navigator&&location.protocol!=='file:')window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
+</script></body></html>

@@ -1,0 +1,12 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const html=fs.readFileSync('web/registry.html','utf8'),script=html.split('<script>',2)[1].split('</script>',1)[0];
+new vm.Script(script);
+const ids=[...script.matchAll(/\$\('([^']+)'\)/g)].map(m=>m[1]);for(const id of ids)assert(html.includes('id="'+id+'"'),'missing DOM id '+id);
+assert(script.includes("if(!$('consentVerified').checked)"),'must block manifest generation until consent verified');
+assert(script.includes("selected('scope')"),'must capture consent scopes');
+assert(script.includes("selected('symptom')"),'must capture self-reported symptom context');
+assert(script.includes('URL.createObjectURL(blob)'),'must export a local file');
+assert(!/fetch\s*\(|XMLHttpRequest|sendBeacon/.test(script),'manifest builder must not transmit data');
+for(const forbidden of ['phone','address','date_of_birth','imei','serial_number'])assert(!html.toLowerCase().includes('id="'+forbidden+'"'),'must not collect direct identifiers');
+assert(html.includes('儿童')&&html.includes('伦理'),'must explain minor/ethics boundary');
+console.log('REGISTRY_SCRIPT_SYNTAX_PASS');console.log('REGISTRY_DOM_REFERENCE_PASS',ids.length);console.log('REGISTRY_CONSENT_GATE_PASS');console.log('REGISTRY_LOCAL_ONLY_PASS');console.log('REGISTRY_NO_DIRECT_IDENTIFIERS_PASS');

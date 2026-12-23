@@ -1,0 +1,10 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const html=fs.readFileSync('web/index.html','utf8'),script=html.split('<script>',2)[1].split('</script>',1)[0];new vm.Script(script);
+const a=script.indexOf('function assessRecordingQuality('),b=script.indexOf(';function detectAcousticActivity(',a);assert(a>=0&&b>a);
+const sandbox={};vm.createContext(sandbox);vm.runInContext(script.slice(a,b),sandbox);const assess=sandbox.assessRecordingQuality,rate=8000;
+const clean=Float32Array.from({length:rate*6},(_,i)=>.2*Math.sin(2*Math.PI*220*i/rate));const q=assess(clean,rate);
+assert.equal(q.warnings.length,0,JSON.stringify(q));assert(Math.abs(q.rms-.1414)<.002);
+const clipped=new Float32Array(rate*6).fill(1);const c=assess(clipped,rate);assert(c.clipping_fraction===1);assert(c.warnings.some(x=>x.includes('削波')));
+const quiet=new Float32Array(rate*6).fill(.0001);const z=assess(quiet,rate);assert(z.warnings.some(x=>x.includes('能量很低')));
+const short=assess(new Float32Array(rate),rate);assert(short.warnings.some(x=>x.includes('短于5秒')));
+console.log(JSON.stringify({clean_warnings:q.warnings,clipping_fraction:c.clipping_fraction,quiet_warnings:z.warnings,short_warnings:short.warnings}));

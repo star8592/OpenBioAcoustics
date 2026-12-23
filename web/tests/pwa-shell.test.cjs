@@ -1,0 +1,11 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const manifest=JSON.parse(fs.readFileSync('web/manifest.webmanifest','utf8'));
+const sw=fs.readFileSync('web/sw.js','utf8');new vm.Script(sw);
+const index=fs.readFileSync('web/index.html','utf8');
+assert.equal(manifest.display,'standalone');assert.equal(manifest.start_url,'/');assert(manifest.icons.some(x=>x.src==='/icons/openbioacoustics.svg'));
+assert(sw.includes("request.method!=='GET'"));assert(sw.includes('url.origin!==self.location.origin'));assert(sw.includes('SHELL_URLS.includes(url.pathname)'));
+assert(!sw.includes('caches.open(request.url)'),'must not cache arbitrary URLs');
+for(const path of ['/','/index.html','/annotator.html','/reviewer.html','/registry.html','/timeline.html','/offline.html','/manifest.webmanifest','/icons/openbioacoustics.svg'])assert(sw.includes("'"+path+"'"),'missing shell path '+path);
+assert(index.includes('rel="manifest"')&&index.includes("navigator.serviceWorker.register('/sw.js')"));
+const offline=fs.readFileSync('web/offline.html','utf8');assert(offline.includes('离线状态'));
+console.log('PWA_MANIFEST_VALID_PASS');console.log('PWA_SERVICE_WORKER_SYNTAX_PASS');console.log('PWA_STATIC_SHELL_ONLY_CACHE_PASS');console.log('PWA_OFFLINE_FALLBACK_PASS');

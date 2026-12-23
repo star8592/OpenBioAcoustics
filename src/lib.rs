@@ -1,3 +1,5 @@
+pub mod acoustics;
+
 use rustfft::{FftPlanner,num_complex::Complex};
 #[derive(Debug)]
 pub struct Features {

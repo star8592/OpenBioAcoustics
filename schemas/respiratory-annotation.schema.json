@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/star8592/OpenBioAcoustics/blob/feat/local-research-mvp/schemas/respiratory-annotation.schema.json",
+  "title": "OpenBioAcoustics respiratory research annotation",
+  "description": "Research annotation schema only. Not a clinical diagnosis schema.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "recording_id", "subject_pseudonym", "annotations"],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "recording_id": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "subject_pseudonym": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "device_id_pseudonym": { "type": "string", "maxLength": 128 },
+    "sample_rate_hz": { "type": "integer", "minimum": 8000, "maximum": 192000 },
+    "recording_duration_s": { "type": "number", "exclusiveMinimum": 0 },
+    "reference_source": {
+      "type": "string",
+      "enum": ["expert_annotation", "respiratory_inductance_plethysmography", "pneumotachography", "other", "unknown"]
+    },
+    "synchronization_uncertainty_ms": { "type": "number", "minimum": 0 },
+    "annotations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["event_type", "start_time_s", "end_time_s", "confidence", "annotator_pseudonym"],
+        "properties": {
+          "event_type": {
+            "type": "string",
+            "enum": ["inspiration", "expiration", "pause", "cough", "speech", "wheeze_candidate", "other_artifact", "uncertain"]
+          },
+          "start_time_s": { "type": "number", "minimum": 0 },
+          "end_time_s": { "type": "number", "exclusiveMinimum": 0 },
+          "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+          "annotator_pseudonym": { "type": "string", "minLength": 1, "maxLength": 128 },
+          "annotation_version": { "type": "string", "maxLength": 64 },
+          "notes": { "type": "string", "maxLength": 1000 }
+        }
+      }
+    }
+  }
+}

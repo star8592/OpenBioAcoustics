@@ -1,0 +1,356 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/star8592/OpenBioAcoustics/blob/feat/local-research-mvp/schemas/respiratory-recording-manifest.schema.json",
+  "title": "OpenBioAcoustics respiratory recording manifest",
+  "description": "Pseudonymized research metadata for one recording. No direct identifiers, clinical diagnosis or treatment recommendations.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "recording_id",
+    "subject_pseudonym",
+    "consent_reference",
+    "consent_scopes",
+    "consent_verification",
+    "protocol_version",
+    "recorded_at_utc",
+    "duration_s",
+    "sample_rate_hz",
+    "channels",
+    "encoding",
+    "device",
+    "capture_context",
+    "quality_review"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "recording_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9_-]+$"
+    },
+    "subject_pseudonym": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9_-]+$"
+    },
+    "consent_reference": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "description": "Opaque reference to a separately protected consent register; never a name, signature, phone number or document URL."
+    },
+    "consent_scopes": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "audio_collection",
+          "health_diary",
+          "research_analysis",
+          "model_training",
+          "controlled_research_sharing",
+          "longitudinal_follow_up"
+        ]
+      }
+    },
+    "protocol_version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "recorded_at_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "duration_s": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 3600
+    },
+    "sample_rate_hz": {
+      "type": "integer",
+      "minimum": 8000,
+      "maximum": 192000
+    },
+    "channels": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 8
+    },
+    "encoding": {
+      "enum": [
+        "pcm_s16le",
+        "pcm_s24le",
+        "pcm_f32le",
+        "flac",
+        "opus",
+        "unknown"
+      ]
+    },
+    "bit_depth": {
+      "type": "integer",
+      "enum": [
+        16,
+        24,
+        32
+      ]
+    },
+    "device": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "device_pseudonym",
+        "device_class",
+        "microphone_position"
+      ],
+      "properties": {
+        "device_pseudonym": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "device_class": {
+          "enum": [
+            "smartphone",
+            "tablet",
+            "digital_recorder",
+            "medical_sensor",
+            "other",
+            "unknown"
+          ]
+        },
+        "manufacturer_model": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "Optional model metadata; do not include serial number, IMEI, MAC or account identifiers."
+        },
+        "microphone_position": {
+          "enum": [
+            "sternum",
+            "trachea",
+            "mouth",
+            "neck",
+            "chest_left",
+            "chest_right",
+            "ambient",
+            "other",
+            "unknown"
+          ]
+        },
+        "distance_cm": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 200
+        },
+        "orientation": {
+          "enum": [
+            "fixed",
+            "handheld",
+            "wearable",
+            "unknown"
+          ]
+        }
+      }
+    },
+    "capture_context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "posture",
+        "activity",
+        "environment"
+      ],
+      "properties": {
+        "posture": {
+          "enum": [
+            "sitting",
+            "standing",
+            "supine",
+            "side_lying",
+            "walking",
+            "other",
+            "unknown"
+          ]
+        },
+        "activity": {
+          "enum": [
+            "rest",
+            "ordinary_activity",
+            "after_exercise",
+            "sleep",
+            "speech",
+            "other",
+            "unknown"
+          ]
+        },
+        "environment": {
+          "enum": [
+            "quiet_indoor",
+            "noisy_indoor",
+            "outdoor",
+            "clinical_room",
+            "unknown"
+          ]
+        },
+        "ambient_noise_note": {
+          "type": "string",
+          "maxLength": 256
+        },
+        "symptom_context": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "none_reported",
+              "cough",
+              "wheeze_reported",
+              "chest_tightness",
+              "breathlessness",
+              "upper_respiratory_symptoms",
+              "other",
+              "not_recorded"
+            ]
+          }
+        },
+        "time_since_medication_minutes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10080,
+          "description": "Optional self-reported interval only; do not collect drug name/dose unless a separately approved protocol requires it."
+        }
+      }
+    },
+    "reference_signals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "signal_type",
+          "reference_id",
+          "synchronization_method"
+        ],
+        "properties": {
+          "signal_type": {
+            "enum": [
+              "respiratory_inductance_plethysmography",
+              "pneumotachography",
+              "spirometry",
+              "pulse_oximetry",
+              "expert_event_labels",
+              "other"
+            ]
+          },
+          "reference_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "synchronization_method": {
+            "enum": [
+              "shared_clock",
+              "hardware_trigger",
+              "manual_marker",
+              "post_hoc_alignment",
+              "unknown"
+            ]
+          },
+          "uncertainty_ms": {
+            "type": "number",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "quality_review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "reviewer_pseudonym"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "pending",
+            "accepted",
+            "rejected",
+            "needs_review"
+          ]
+        },
+        "reviewer_pseudonym": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "rejection_reasons": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "clipping",
+              "too_quiet",
+              "too_short",
+              "wrong_channel",
+              "corrupt_file",
+              "unusable_noise",
+              "metadata_incomplete",
+              "consent_scope_mismatch",
+              "other"
+            ]
+          }
+        },
+        "reviewed_at_utc": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "annotation_file_id": {
+      "type": "string",
+      "maxLength": 128
+    },
+    "audio_object_id": {
+      "type": "string",
+      "maxLength": 128,
+      "description": "Opaque identifier in access-controlled storage; never a public URL."
+    },
+    "retention_policy_id": {
+      "type": "string",
+      "maxLength": 128
+    },
+    "notes": {
+      "type": "string",
+      "maxLength": 1000
+    },
+    "consent_verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "verified_by_pseudonym",
+        "verified_at_utc"
+      ],
+      "properties": {
+        "status": {
+          "const": "verified"
+        },
+        "verified_by_pseudonym": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "verified_at_utc": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    }
+  }
+}

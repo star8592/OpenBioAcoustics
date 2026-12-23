@@ -3,3 +3,13 @@
 /recordings/
 /evidence/
 .env*
+
+# Android / Gradle
+.gradle/
+**/build/
+local.properties
+.idea/
+*.apk
+*.aab
+
+**/.gradle/
