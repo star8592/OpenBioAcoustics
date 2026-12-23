@@ -1,0 +1,21 @@
+{
+  "id": "/",
+  "name": "OpenBioAcoustics 呼吸健康研究",
+  "short_name": "呼吸研究",
+  "description": "本地优先的呼吸声学研究与健康记录工具",
+  "lang": "zh-CN",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f2f6f8",
+  "theme_color": "#087e8b",
+  "icons": [
+    {
+      "src": "/icons/openbioacoustics.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
