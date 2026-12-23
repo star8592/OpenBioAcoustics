@@ -233,3 +233,8 @@ Each event retains `occurred_at`, `recorded_at`, explicit `time_uncertainty_ms`,
 `src/triggers/n-of-1-matched-windows.cjs` accepts same-person matched exposed and unexposed windows with equal duration, the same context stratum and accepted data quality. It rejects cross-participant pooling, overlapping/reused windows and unmatched comparisons. It reports observed outcome proportions, proportion difference and discordant pair counts only.
 
 Default sample gates (5 pairs, 3 discordant pairs) are conservative software display gates, not power calculations, clinical thresholds or proof of statistical significance. A result passing them is still exploratory. The system must show `insufficient_data` otherwise.
+
+ 
+## 12. Retrospective episode context review
+
+The current diary review anchors only on clinician-adjudicated exacerbation and, separately, participant/caregiver-reported symptom worsening. It displays a 14-day lookback and 7-day follow-up context window. Event-time uncertainty intervals are retained; overlap is not forced into a before/after ordering. This is descriptive review, not trigger attribution, a risk estimate or a prediction. Emergency visits, hospitalizations and medication courses remain separate event types unless a clinician adjudicates the episode.
