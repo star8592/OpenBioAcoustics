@@ -6,6 +6,7 @@ const SHELL_URLS=[
   '/annotator.html',
   '/reviewer.html',
   '/registry.html',
+  '/timeline.html',
   '/offline.html',
   '/manifest.webmanifest',
   '/icons/openbioacoustics.svg'
