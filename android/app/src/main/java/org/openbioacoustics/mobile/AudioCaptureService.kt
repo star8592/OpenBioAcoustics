@@ -105,7 +105,8 @@ class AudioCaptureService : Service() {
                 else if (count < 0) throw IllegalStateException("AudioRecord read failed: $count")
             }
         } catch (failure: Throwable) {
-            publishState("error:${failure.javaClass.simpleName}:${failure.message ?: "unknown"}")
+            terminalState = "error:${failure.javaClass.simpleName}:${failure.message ?: "unknown"}"
+            publishState(terminalState)
         } finally {
             running = false
             runCatching { localRecorder?.stop() }
