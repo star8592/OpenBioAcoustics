@@ -14,4 +14,5 @@ jobs:
       - run: cargo test --all-targets
       - run: cargo run --bin analyze_pcm -- --self-test
       - run: cargo run --bin analyze_frames -- --self-test
+      - run: python3 scripts/verify-acoustic-reference.py
       - run: node --test web/tests/*.test.cjs
