@@ -3,7 +3,7 @@ const html=fs.readFileSync('web/reviewer.html','utf8'),script=html.split('<scrip
 new vm.Script(script);
 const a=script.indexOf('const allowed='),b=script.indexOf('function render()',a);assert(a>=0&&b>a);
 const box={};vm.createContext(box);vm.runInContext(script.slice(a,b)+';globalThis.api={intervalIoU,comparePair,buildReport,validateDoc};',box);const {intervalIoU,comparePair,buildReport,validateDoc}=box.api;
-const doc=(annotator,annotations,recording='REC-1',subject='SUB-1')=>({schema_version:'1.0.0',recording_id:recording,subject_pseudonym:subject,annotator,annotations:annotations.map(x=>({...x,annotator_pseudonym:annotator}))});
+const doc=(annotator,annotations,recording='REC-1',subject='SUB-1')=>({schema_version:'1.0.0',recording_id:recording,subject_pseudonym:subject,annotator,sample_rate_hz:48000,recording_duration_s:10,annotations:annotations.map(x=>({...x,annotator_pseudonym:annotator}))});
 const ev=(type,start,end)=>({event_type:type,start_time_s:start,end_time_s:end,confidence:.9});
 const A=doc('ANN-A',[ev('inspiration',1,2),ev('expiration',2.2,3)]),B=doc('ANN-B',[ev('inspiration',1.1,2.1),ev('expiration',2.2,3.1)]);
 assert(Math.abs(intervalIoU(A.annotations[0],B.annotations[0])-.8181818)<1e-5);
