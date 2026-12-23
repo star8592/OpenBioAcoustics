@@ -7,7 +7,7 @@ const config = { minValidObservations: 5, minSpanDays: 4 };
 function row(i, value, overrides = {}) {
   return {
     event_id: 'e' + i,
-    feature_key: 'cough_rate_per_min',
+    feature_key: 'cough_rate',\n    unit: 'events/min',
     modality: 'audio_derived',
     protocol_version: 'cough-v1',
     device_signature: 'phone-model-a|mic-bottom|48k-mono',
@@ -89,4 +89,23 @@ test('rejects invalid configuration', () => {
     currentObservation: row(0, 1),
     config: { minValidObservations: 2, minSpanDays: 1 }
   }), /config requires/);
+});
+
+test('rejects future-dated baseline rows', () => {
+  const result = analyzeWithinPersonReference({
+    baselineObservations: [row(0, 10), row(1, 11), row(2, 9), row(3, 10), row(7, 10)],
+    currentObservation: row(6, 12, { event_id: 'current' }),
+    config
+  });
+  assert.equal(result.status, 'invalid_temporal_order');
+});
+
+test('does not calculate a comparison from an unusable current observation', () => {
+  const result = analyzeWithinPersonReference({
+    baselineObservations: [row(0, 10), row(1, 11), row(2, 9), row(3, 10), row(4, 10)],
+    currentObservation: row(6, null, { event_id: 'current', quality_status: 'needs_review' }),
+    config
+  });
+  assert.equal(result.status, 'current_observation_unusable');
+  assert.equal(result.comparison, undefined);
 });
