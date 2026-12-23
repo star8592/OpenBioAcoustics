@@ -229,3 +229,12 @@ Scientific validity outranks feature count, demo polish, model novelty and shipp
 - Added `schemas/asthma-context-event-v1.0.0.schema.json` to capture infection, sensitization-related exposure, pollen, mold, weather, exertion, sleep/night symptoms, adherence, pollution and routine context with provenance and certainty.
 - Added `src/triggers/lag-window.cjs` for uncertainty-aware descriptive exposure-to-outcome lag overlap. It reports temporal compatibility only, not causal attribution, probability or a warning.
 - Added schema and lag-window contract tests. Next step is to connect these events to a reviewed episode timeline and build minimum-sample-gated within-person comparisons.
+ 
+### Research sprint 11 — usable trigger diary and within-person comparison primitive
+- Added `web/triggers.html`, linked from the research diary. It records infection, pollen, weather, exercise, sleep/night symptoms, adherence/medication events, symptoms, PEF/lung-function measurements and clinician-recorded outcomes.
+- Context events are encrypted locally in a separate `oba-context-v1` ciphertext store using the existing local vault password-derived key. Existing diary ciphertext and rows are not rewritten. The page does not upload data, request location, or export without explicit user action.
+- Each event preserves occurrence time, entry time, time-zone, clock uncertainty, source, certainty and optional duration. Approximate date/time precision is explicit rather than silently treated as exact.
+- Added clinical outcome and recovery event types to context schema v1.0.0.
+- Added `src/triggers/n-of-1-matched-windows.cjs`: compares matched exposed/unexposed windows for one participant only, requires equal duration and context stratum, accepted data quality, disjoint windows, and explicit sample gates. It reports descriptive proportions and discordant pairs only.
+- The default minimum of five pairs and three discordant pairs is an engineering guard against ultra-sparse output, not a clinically or statistically validated sufficiency threshold. Results remain exploratory and must not be described as causation or individual attack probability.
+- Added browser page and matched-window test coverage. Next: clinician-reviewed episode phase annotation, import/validation against the JSON schema, then a retrospective data review workflow.
