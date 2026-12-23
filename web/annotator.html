@@ -35,7 +35,7 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;p
 <div class="field"><label for="notes">备注（避免身份信息）</label><input id="notes" maxlength="1000" placeholder="可选：声音特征、边界不确定原因"></div>
 </div><div class="actions"><button id="markStart" disabled>标记起点</button><span class="time" id="startValue">未设置</span><button id="markEnd" disabled>标记终点</button><span class="time" id="endValue">未设置</span><button id="add" class="primary" disabled>添加标注</button><button id="resetMarks" disabled>重置边界</button></div><div class="table-wrap"><table><thead><tr><th>类型</th><th>起点(s)</th><th>终点(s)</th><th>置信度</th><th>备注</th><th>操作</th></tr></thead><tbody id="events"><tr><td colspan="6" class="empty">尚无标注事件</td></tr></tbody></table></div></section>
 <section><h2>4. 导出研究标注</h2><p>导出符合 respiratory-annotation.schema.json 基本字段约束的 JSON。导出文件本身未加密，请放入受控研究存储。</p><div class="actions"><button id="export" class="primary" disabled>导出 JSON</button><button id="clear" disabled>清空本次标注</button><span class="tag" id="count">0 个事件</span></div></section>
-<footer><p>OpenBioAcoustics · Research prototype · 不用于诊断、排除哮喘或指导治疗。严重呼吸困难等紧急症状应立即寻求医疗急救。</p></footer>
+<footer><p><a href="/reviewer.html">多人标注一致性与专家仲裁 →</a></p><p>OpenBioAcoustics · Research prototype · 不用于诊断、排除哮喘或指导治疗。严重呼吸困难等紧急症状应立即寻求医疗急救。</p></footer>
 </main>
 <script>
 'use strict';
