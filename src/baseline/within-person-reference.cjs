@@ -21,6 +21,7 @@ function quantile(values, p) {
 function parseObservation(o) {
   if (!o || typeof o !== 'object') throw new TypeError('Observation must be an object');
   if (typeof o.event_id !== 'string' || !o.event_id) throw new TypeError('event_id is required');
+  if (typeof o.subject_pseudonym !== 'string' || !o.subject_pseudonym) throw new TypeError('subject_pseudonym is required');
   if (typeof o.feature_key !== 'string' || !o.feature_key) throw new TypeError('feature_key is required');
   if (typeof o.unit !== 'string' || !o.unit) throw new TypeError('unit is required');
   if (typeof o.modality !== 'string' || !o.modality) throw new TypeError('modality is required');
@@ -33,7 +34,7 @@ function parseObservation(o) {
 }
 
 function signature(o) {
-  return [o.feature_key, o.unit, o.modality, o.protocol_version, o.device_signature, o.reference_context].join('\u001f');
+  return [o.subject_pseudonym, o.feature_key, o.unit, o.modality, o.protocol_version, o.device_signature, o.reference_context].join('\u001f');
 }
 
 function theilSenSlopePerDay(rows) {
